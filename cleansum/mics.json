@@ -1,0 +1,3527 @@
+{
+ "collected": "2026-12-25",
+ "mics": [
+  {
+   "id": "akg-c636",
+   "brand": "AKG",
+   "model": "C636",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 5.6,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://uk.akg.com/condenser-microphones/C636group.html",
+   "checked": false
+  },
+  {
+   "id": "akg-d5-c",
+   "brand": "AKG",
+   "model": "D5 C",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 2.6,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.akg.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwea6528ef/pdfs/AKG_D5C_D5CS_Cutsheet.pdf",
+   "checked": false
+  },
+  {
+   "id": "akg-c520",
+   "brand": "AKG",
+   "model": "C520",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 60.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://www.akg.com/C520.html",
+   "checked": false
+  },
+  {
+   "id": "akg-c451-b",
+   "brand": "AKG",
+   "model": "C451 B",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 9.0,
+   "spl": 155.0,
+   "note": "Condenser",
+   "source": "https://global.akg.com/C451B.html",
+   "checked": false
+  },
+  {
+   "id": "akg-c414-xls",
+   "brand": "AKG",
+   "model": "C414 XLS",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "sub",
+    "hyper",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 23.0,
+   "spl": 140.0,
+   "note": "Condenser, switchable; maximum level is without the pad",
+   "source": "https://www.akg.com/C414XLS.html",
+   "checked": false
+  },
+  {
+   "id": "audio-technica-ae6100",
+   "brand": "Audio-Technica",
+   "model": "AE6100",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 60.0,
+   "hi": 15000.0,
+   "sens": 1.7,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.audio-technica.com/en-us/ae6100",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-bp892",
+   "brand": "Audio-Technica",
+   "model": "BP892",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 3.5,
+   "spl": 135.0,
+   "note": "Condenser",
+   "source": "https://docs.audio-technica.com/us/p52603_bp892_specs_hi_res.pdf",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at831b",
+   "brand": "Audio-Technica",
+   "model": "AT831b",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 6.3,
+   "spl": 135.0,
+   "note": "Condenser, on phantom power",
+   "source": "https://docs.audio-technica.com/us/0001_0183_02_at831b_submittal.pdf",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-u853",
+   "brand": "Audio-Technica",
+   "model": "U853",
+   "kind": "choir",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 30.0,
+   "hi": 20000.0,
+   "sens": 11.2,
+   "spl": 139.0,
+   "note": "Hanging condenser",
+   "source": "https://www.audio-technica.com/en-us/u853",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-atm510",
+   "brand": "Audio-Technica",
+   "model": "ATM510",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 90.0,
+   "hi": 16000.0,
+   "sens": 1.7,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://docs.audio-technica.com/us/atm510_submit.pdf",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-atm610a",
+   "brand": "Audio-Technica",
+   "model": "ATM610a",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 1.7,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.audio-technica.com/en/atm610a",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-ae4100",
+   "brand": "Audio-Technica",
+   "model": "AE4100",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 90.0,
+   "hi": 18000.0,
+   "sens": 1.7,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://docs.audio-technica.com/us/ae4100_submit.pdf",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-ae5400",
+   "brand": "Audio-Technica",
+   "model": "AE5400",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 147.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-eu/ae5400",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-atm710",
+   "brand": "Audio-Technica",
+   "model": "ATM710",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 148.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-eu/atm710",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at2021",
+   "brand": "Audio-Technica",
+   "model": "AT2021",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 30.0,
+   "hi": 20000.0,
+   "sens": 11.2,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at2021",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at4041",
+   "brand": "Audio-Technica",
+   "model": "AT4041",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 15.8,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at4041",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at4051b",
+   "brand": "Audio-Technica",
+   "model": "AT4051b",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 19.9,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at4051b",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at4053b",
+   "brand": "Audio-Technica",
+   "model": "AT4053b",
+   "kind": "pencil",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 19.9,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at4053b",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at2020",
+   "brand": "Audio-Technica",
+   "model": "AT2020",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.1,
+   "spl": 144.0,
+   "note": "Condenser, 16 mm diaphragm",
+   "source": "https://www.audio-technica.com/en-us/at2020",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at2035",
+   "brand": "Audio-Technica",
+   "model": "AT2035",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 22.4,
+   "spl": 148.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at2035",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at4040",
+   "brand": "Audio-Technica",
+   "model": "AT4040",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 25.1,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://www.audio-technica.com/en-us/at4040",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at4050",
+   "brand": "Audio-Technica",
+   "model": "AT4050",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 18000.0,
+   "sens": 15.8,
+   "spl": 149.0,
+   "note": "Condenser, switchable pattern",
+   "source": "https://www.audio-technica.com/en-us/at4050",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at875r",
+   "brand": "Audio-Technica",
+   "model": "AT875R",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 90.0,
+   "hi": 20000.0,
+   "sens": 31.6,
+   "spl": 127.0,
+   "note": "Short shotgun",
+   "source": "https://www.audio-technica.com/en-us/at875r",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at897",
+   "brand": "Audio-Technica",
+   "model": "AT897",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 129.0,
+   "note": "Short shotgun, on phantom power",
+   "source": "https://www.audio-technica.com/en-us/at897",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-at8035",
+   "brand": "Audio-Technica",
+   "model": "AT8035",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 12.5,
+   "spl": 132.0,
+   "note": "Shotgun, on phantom power",
+   "source": "https://www.audio-technica.com/en-us/at8035",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-bp4071",
+   "brand": "Audio-Technica",
+   "model": "BP4071",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 35.5,
+   "spl": 141.0,
+   "note": "Shotgun",
+   "source": "https://www.audio-technica.com/en-us/bp4071",
+   "checked": true
+  },
+  {
+   "id": "audio-technica-bp4073",
+   "brand": "Audio-Technica",
+   "model": "BP4073",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 35.5,
+   "spl": 141.0,
+   "note": "Short shotgun",
+   "source": "https://www.audio-technica.com/en-us/bp4073",
+   "checked": true
+  },
+  {
+   "id": "audix-om3",
+   "brand": "Audix",
+   "model": "OM3",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://audixusa.com/products/om3",
+   "checked": false
+  },
+  {
+   "id": "audix-om5",
+   "brand": "Audix",
+   "model": "OM5",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": null,
+   "spl": 144.0,
+   "note": "Dynamic",
+   "source": "https://audixusa.com/products/om5",
+   "checked": false
+  },
+  {
+   "id": "audix-om7",
+   "brand": "Audix",
+   "model": "OM7",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic, low output",
+   "source": "https://audixusa.com/products/om7",
+   "checked": false
+  },
+  {
+   "id": "audix-m1280b",
+   "brand": "Audix",
+   "model": "M1280B",
+   "kind": "choir",
+   "patterns": [
+    "cardioid",
+    "hyper",
+    "super",
+    "omni"
+   ],
+   "lo": 41.0,
+   "hi": 20000.0,
+   "sens": 11.0,
+   "spl": 147.0,
+   "note": "Hanging condenser, swappable capsules",
+   "source": "https://audixusa.com/products/m1280b",
+   "checked": false
+  },
+  {
+   "id": "austrian-audio-od505",
+   "brand": "Austrian Audio",
+   "model": "OD505",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 35.0,
+   "hi": 16000.0,
+   "sens": 4.4,
+   "spl": 154.0,
+   "note": "Active dynamic",
+   "source": "https://austrian.audio/product/od505/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-oc707",
+   "brand": "Austrian Audio",
+   "model": "OC707",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 35.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://austrian.audio/product/oc707/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-od505-wl1-head",
+   "brand": "Austrian Audio",
+   "model": "OD505 WL1 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 35.0,
+   "hi": 16000.0,
+   "sens": 4.6,
+   "spl": 150.0,
+   "note": "Active dynamic",
+   "source": "https://austrian.audio/od505wl1/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-oc707-wl1-head",
+   "brand": "Austrian Audio",
+   "model": "OC707 WL1 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 35.0,
+   "hi": 20000.0,
+   "sens": 4.3,
+   "spl": 152.0,
+   "note": "Condenser",
+   "source": "https://austrian.audio/product/oc707wl1/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-cc8",
+   "brand": "Austrian Audio",
+   "model": "CC8",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 15.0,
+   "spl": 146.0,
+   "note": "Condenser",
+   "source": "https://austrian.audio/product/cc8/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-oc18",
+   "brand": "Austrian Audio",
+   "model": "OC18",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 13.0,
+   "spl": 148.0,
+   "note": "Condenser",
+   "source": "https://austrian.audio/product/oc18/",
+   "checked": true
+  },
+  {
+   "id": "austrian-audio-oc818",
+   "brand": "Austrian Audio",
+   "model": "OC818",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "hyper",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 13.0,
+   "spl": 148.0,
+   "note": "Condenser, switchable pattern",
+   "source": "https://austrian.audio/product/oc818/",
+   "checked": true
+  },
+  {
+   "id": "behringer-xm8500",
+   "brand": "Behringer",
+   "model": "XM8500",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 15000.0,
+   "sens": 1.78,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.behringer.com/en/products/0502-AAA",
+   "checked": true
+  },
+  {
+   "id": "behringer-ba-85a",
+   "brand": "Behringer",
+   "model": "BA 85A",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.behringer.com/en/products/0502-AAF",
+   "checked": true
+  },
+  {
+   "id": "beyerdynamic-m-88",
+   "brand": "beyerdynamic",
+   "model": "M 88",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 30.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://north-america.beyerdynamic.com/p/m-88",
+   "checked": true
+  },
+  {
+   "id": "beyerdynamic-tg-v50",
+   "brand": "beyerdynamic",
+   "model": "TG V50",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://europe.beyerdynamic.com/p/tg-v50-no-switch",
+   "checked": true
+  },
+  {
+   "id": "beyerdynamic-tg-v70",
+   "brand": "beyerdynamic",
+   "model": "TG V70",
+   "kind": "handheld",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 25.0,
+   "hi": 18000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://europe.beyerdynamic.com/p/tg-v70-no-switch",
+   "checked": true
+  },
+  {
+   "id": "beyerdynamic-tg-v96",
+   "brand": "beyerdynamic",
+   "model": "TG V96",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://north-america.beyerdynamic.com/p/tg-v96",
+   "checked": true
+  },
+  {
+   "id": "countryman-e6-omni-w5",
+   "brand": "Countryman",
+   "model": "E6 omni, W5",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 120.0,
+   "note": "Condenser earset",
+   "source": "https://countryman.com/wp-content/uploads/2017/07/e6_earset_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "countryman-e6-omni-w6",
+   "brand": "Countryman",
+   "model": "E6 omni, W6",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 2.0,
+   "spl": 130.0,
+   "note": "Condenser earset, for loud singing",
+   "source": "https://countryman.com/wp-content/uploads/2017/07/e6_earset_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "countryman-h6-omni-w5",
+   "brand": "Countryman",
+   "model": "H6 omni, W5",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 120.0,
+   "note": "Condenser",
+   "source": "https://www.countryman.com/wp-content/uploads/2017/07/h6_headset_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "countryman-h6-omni-w6",
+   "brand": "Countryman",
+   "model": "H6 omni, W6",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 2.0,
+   "spl": 130.0,
+   "note": "Condenser, for loud singing",
+   "source": "https://www.countryman.com/wp-content/uploads/2017/07/h6_headset_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "countryman-b3-w4",
+   "brand": "Countryman",
+   "model": "B3, W4",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 12.0,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://countryman.com/product/b3-omnidirectional-lavalier/",
+   "checked": true
+  },
+  {
+   "id": "countryman-b6-w4",
+   "brand": "Countryman",
+   "model": "B6, W4",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 16.0,
+   "spl": 120.0,
+   "note": "Condenser",
+   "source": "https://www.countryman.com/wp-content/uploads/2017/07/b6_lavalier_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "countryman-b6-w5",
+   "brand": "Countryman",
+   "model": "B6, W5",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 130.0,
+   "note": "Condenser",
+   "source": "https://www.countryman.com/wp-content/uploads/2017/07/b6_lavalier_datasheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "dpa-2028",
+   "brand": "DPA",
+   "model": "2028",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 100.0,
+   "hi": 16000.0,
+   "sens": 5.0,
+   "spl": 160.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/206/variant/13/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4288-4088-capsule",
+   "brand": "DPA",
+   "model": "4288 (4088 capsule)",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 100.0,
+   "hi": 20000.0,
+   "sens": 6.0,
+   "spl": 146.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/208/variant/17/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4488",
+   "brand": "DPA",
+   "model": "4488",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 6.0,
+   "spl": 146.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/29/variant/23/",
+   "checked": true
+  },
+  {
+   "id": "dpa-6066",
+   "brand": "DPA",
+   "model": "6066",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 6.0,
+   "spl": 144.0,
+   "note": "Condenser, 3 mm capsule",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/53/variant/25/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4060",
+   "brand": "DPA",
+   "model": "4060",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 20.0,
+   "spl": 134.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/4060lmk/variant/208/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4166",
+   "brand": "DPA",
+   "model": "4166",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 6.0,
+   "spl": 144.0,
+   "note": "Slim condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/36/variant/18/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4080",
+   "brand": "DPA",
+   "model": "4080",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 250.0,
+   "hi": 17000.0,
+   "sens": 20.0,
+   "spl": 134.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/50/variant/33/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4098",
+   "brand": "DPA",
+   "model": "4098",
+   "kind": "choir",
+   "patterns": [
+    "super"
+   ],
+   "lo": 80.0,
+   "hi": 15000.0,
+   "sens": 16.0,
+   "spl": 135.0,
+   "note": "Condenser on a gooseneck",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/35/variant/10/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4011",
+   "brand": "DPA",
+   "model": "4011",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 159.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/13/variant/48/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4015",
+   "brand": "DPA",
+   "model": "4015",
+   "kind": "pencil",
+   "patterns": [
+    "sub"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 159.0,
+   "note": "Condenser, wide cardioid",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/28/variant/49/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4018",
+   "brand": "DPA",
+   "model": "4018",
+   "kind": "pencil",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 12.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/25/variant/50/",
+   "checked": true
+  },
+  {
+   "id": "dpa-4017",
+   "brand": "DPA",
+   "model": "4017",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 70.0,
+   "hi": 18000.0,
+   "sens": 19.0,
+   "spl": 138.0,
+   "note": "Short shotgun",
+   "source": "https://www.dpamicrophones.com/document-portal/manual/product/21/variant/54/",
+   "checked": true
+  },
+  {
+   "id": "earthworks-sr314",
+   "brand": "Earthworks",
+   "model": "SR314",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 30000.0,
+   "sens": 10.0,
+   "spl": 145.0,
+   "note": "Condenser",
+   "source": "https://earthworksaudio.com/wp-content/uploads/2020/11/Earthworks-Audio-SR314-Data-Sheet-V1-1.pdf",
+   "checked": true
+  },
+  {
+   "id": "earthworks-sr117",
+   "brand": "Earthworks",
+   "model": "SR117",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://earthworksaudio.com/wp-content/uploads/2023/03/SR117-Quickstart-Guide-1.pdf",
+   "checked": false
+  },
+  {
+   "id": "electro-voice-nd76",
+   "brand": "Electro-Voice",
+   "model": "ND76",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 70.0,
+   "hi": 17000.0,
+   "sens": 2.4,
+   "spl": null,
+   "note": "Dynamic; range is at a distance",
+   "source": "https://products.electrovoice.com/binary/ND76_F01U319492.pdf",
+   "checked": false
+  },
+  {
+   "id": "electro-voice-nd86",
+   "brand": "Electro-Voice",
+   "model": "ND86",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 70.0,
+   "hi": 17000.0,
+   "sens": 5.6,
+   "spl": null,
+   "note": "Dynamic; range is at a distance",
+   "source": "https://www.electrovoice.com/product/nd86",
+   "checked": false
+  },
+  {
+   "id": "electro-voice-nd96",
+   "brand": "Electro-Voice",
+   "model": "ND96",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 140.0,
+   "hi": 15000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic; range is at a distance",
+   "source": "https://www.electrovoice.com/product/nd96",
+   "checked": false
+  },
+  {
+   "id": "electro-voice-re20",
+   "brand": "Electro-Voice",
+   "model": "RE20",
+   "kind": "stand",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 45.0,
+   "hi": 18000.0,
+   "sens": 1.5,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.electrovoice.com/product/re20",
+   "checked": false
+  },
+  {
+   "id": "heil-sound-pr-35",
+   "brand": "Heil Sound",
+   "model": "PR 35",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 2.26,
+   "spl": 140.0,
+   "note": "Dynamic",
+   "source": "https://heilsound.com/product/pr35/",
+   "checked": true
+  },
+  {
+   "id": "heil-sound-pr-22-ut",
+   "brand": "Heil Sound",
+   "model": "PR 22 UT",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 1.78,
+   "spl": 145.0,
+   "note": "Dynamic",
+   "source": "https://heilsound.com/product/pr22ut/",
+   "checked": true
+  },
+  {
+   "id": "jts-nx-8",
+   "brand": "JTS",
+   "model": "NX-8",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16500.0,
+   "sens": 2.5,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=5&pid=35",
+   "checked": true
+  },
+  {
+   "id": "jts-nx-8-8",
+   "brand": "JTS",
+   "model": "NX-8.8",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 60.0,
+   "hi": 18000.0,
+   "sens": 3.2,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=5&pid=2",
+   "checked": true
+  },
+  {
+   "id": "jts-tx-8",
+   "brand": "JTS",
+   "model": "TX-8",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": 1.8,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=5&pid=41",
+   "checked": true
+  },
+  {
+   "id": "jts-cx-08s",
+   "brand": "JTS",
+   "model": "CX-08S",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16500.0,
+   "sens": 2.5,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=5&pid=60",
+   "checked": true
+  },
+  {
+   "id": "jts-cm-214if-cm-214ib",
+   "brand": "JTS",
+   "model": "CM-214iF, CM-214iB",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 60.0,
+   "hi": 15000.0,
+   "sens": 10.0,
+   "spl": 130.0,
+   "note": "Condenser",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=8&pid=507",
+   "checked": true
+  },
+  {
+   "id": "jts-cm-214ulif-cm-214ulib",
+   "brand": "JTS",
+   "model": "CM-214ULiF, CM-214ULiB",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 100.0,
+   "hi": 18000.0,
+   "sens": 10.0,
+   "spl": 120.0,
+   "note": "Condenser",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=8&pid=508",
+   "checked": true
+  },
+  {
+   "id": "jts-cm-501",
+   "brand": "JTS",
+   "model": "CM-501",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 100.0,
+   "hi": 15000.0,
+   "sens": 10.0,
+   "spl": 130.0,
+   "note": "Condenser",
+   "source": "https://www.jts.com.tw/english/products/detail.php?fid=1&subid=8&pid=506",
+   "checked": true
+  },
+  {
+   "id": "lewitt-mtp-w950",
+   "brand": "Lewitt",
+   "model": "MTP W950",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid",
+    "super"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 8.1,
+   "spl": 140.0,
+   "note": "Condenser, switchable; also fits wireless transmitters",
+   "source": "https://www.lewitt-audio.com/microphones/mtp-live/mtp-w950",
+   "checked": true
+  },
+  {
+   "id": "lewitt-mtp-940-cm",
+   "brand": "Lewitt",
+   "model": "MTP 940 CM",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid",
+    "super",
+    "sub"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 140.0,
+   "note": "Condenser, switchable; discontinued",
+   "source": "https://www.lewitt-audio.com/microphones/mtp-live/mtp-940-cm",
+   "checked": true
+  },
+  {
+   "id": "lewitt-mtp-550-dm",
+   "brand": "Lewitt",
+   "model": "MTP 550 DM",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dynamic; discontinued",
+   "source": "https://www.lewitt-audio.com/microphones/mtp-live/mtp-550-dm",
+   "checked": true
+  },
+  {
+   "id": "lewitt-lct-140-air",
+   "brand": "Lewitt",
+   "model": "LCT 140 AIR",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.6,
+   "spl": 135.0,
+   "note": "Condenser",
+   "source": "https://www.lewitt-audio.com/microphones/lct-recording/lct-140-air",
+   "checked": true
+  },
+  {
+   "id": "lewitt-lct-440-pure",
+   "brand": "Lewitt",
+   "model": "LCT 440 PURE",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 27.4,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://www.lewitt-audio.com/microphones/lct-recording/lct-440-pure",
+   "checked": true
+  },
+  {
+   "id": "mipro-mm-107",
+   "brand": "MIPRO",
+   "model": "MM-107",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.mipro.com.tw/upload/2025_07_28/2_20250728143423izhh9ah9N112.pdf",
+   "checked": true
+  },
+  {
+   "id": "mipro-mu-53l",
+   "brand": "MIPRO",
+   "model": "MU-53L",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 5.01,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://www.mipro.com.tw/en/product/accessories/lavalier-mics/MU-53L",
+   "checked": true
+  },
+  {
+   "id": "mipro-mu-53hn",
+   "brand": "MIPRO",
+   "model": "MU-53HN",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 3.55,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://www.mipro.com.tw/en/product/accessories/headworn-mics/MU-53HN",
+   "checked": true
+  },
+  {
+   "id": "mipro-mu-55hn",
+   "brand": "MIPRO",
+   "model": "MU-55HN",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 3.55,
+   "spl": 135.0,
+   "note": "Condenser",
+   "source": "https://www.mipro.com.tw/en/product/accessories/headworn-mics/MU-55HN",
+   "checked": true
+  },
+  {
+   "id": "neumann-kms-104",
+   "brand": "Neumann",
+   "model": "KMS 104",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 4.5,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/kms-104",
+   "checked": true
+  },
+  {
+   "id": "neumann-kms-105",
+   "brand": "Neumann",
+   "model": "KMS 105",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 4.5,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/kms-105",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-104-u-head",
+   "brand": "Neumann",
+   "model": "KK 104 U head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 4.8,
+   "spl": 150.0,
+   "note": "Condenser, universal thread",
+   "source": "https://www.neumann.com/en-us/products/microphones/kk-104-u",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-105-u-head",
+   "brand": "Neumann",
+   "model": "KK 105 U head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 4.0,
+   "spl": 152.0,
+   "note": "Condenser, universal thread",
+   "source": "https://www.neumann.com/en-us/products/microphones/kk-105-u",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-104-a-head",
+   "brand": "Neumann",
+   "model": "KK 104 A head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 3.0,
+   "spl": 154.0,
+   "note": "Condenser, for Sennheiser wireless",
+   "source": "https://www.neumann.com/en-us/products/microphones/kk-104-a",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-105-a-head",
+   "brand": "Neumann",
+   "model": "KK 105 A head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 3.0,
+   "spl": 154.0,
+   "note": "Condenser, for Sennheiser wireless",
+   "source": "https://www.neumann.com/en-hk/products/microphones/kk-105-a",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-204-head",
+   "brand": "Neumann",
+   "model": "KK 204 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 2.8,
+   "spl": 150.0,
+   "note": "Condenser, for Sennheiser wireless",
+   "source": "https://www.neumann.com/en-us/products/microphones/kk-204",
+   "checked": true
+  },
+  {
+   "id": "neumann-kk-205-head",
+   "brand": "Neumann",
+   "model": "KK 205 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 2.8,
+   "spl": 150.0,
+   "note": "Condenser, for Sennheiser wireless",
+   "source": "https://www.neumann.com/en-gb/products/microphones/kk-205/",
+   "checked": true
+  },
+  {
+   "id": "neumann-km-184",
+   "brand": "Neumann",
+   "model": "KM 184",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 15.0,
+   "spl": 138.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/km-184-series-180",
+   "checked": true
+  },
+  {
+   "id": "neumann-km-183",
+   "brand": "Neumann",
+   "model": "KM 183",
+   "kind": "pencil",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 12.0,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/km-183-series-180",
+   "checked": true
+  },
+  {
+   "id": "neumann-km-185",
+   "brand": "Neumann",
+   "model": "KM 185",
+   "kind": "pencil",
+   "patterns": [
+    "hyper"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 10.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/km-185-series-180",
+   "checked": true
+  },
+  {
+   "id": "neumann-tlm-102",
+   "brand": "Neumann",
+   "model": "TLM 102",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 11.0,
+   "spl": 144.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/tlm-102",
+   "checked": true
+  },
+  {
+   "id": "neumann-tlm-103",
+   "brand": "Neumann",
+   "model": "TLM 103",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 23.0,
+   "spl": 138.0,
+   "note": "Condenser",
+   "source": "https://www.neumann.com/en-us/products/microphones/tlm-103",
+   "checked": true
+  },
+  {
+   "id": "neumann-tlm-107",
+   "brand": "Neumann",
+   "model": "TLM 107",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "sub",
+    "hyper",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 11.0,
+   "spl": 153.0,
+   "note": "Condenser, switchable pattern",
+   "source": "https://www.neumann.com/en-us/products/microphones/tlm-107",
+   "checked": true
+  },
+  {
+   "id": "neumann-u-87-ai",
+   "brand": "Neumann",
+   "model": "U 87 Ai",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 28.0,
+   "spl": 127.0,
+   "note": "Condenser, switchable; sensitivity is for cardioid",
+   "source": "https://www.neumann.com/en-us/products/microphones/u-87-ai",
+   "checked": true
+  },
+  {
+   "id": "neumann-kmr-82-i",
+   "brand": "Neumann",
+   "model": "KMR 82 i",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 21.0,
+   "spl": 128.0,
+   "note": "Long shotgun; the planner's pattern is for a short one",
+   "source": "https://www.neumann.com/en-us/products/microphones/kmr-82-i",
+   "checked": true
+  },
+  {
+   "id": "rode-m2",
+   "brand": "Rode",
+   "model": "M2",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 35.0,
+   "hi": 20000.0,
+   "sens": 6.3,
+   "spl": 141.0,
+   "note": "Condenser",
+   "source": "https://edge.rode.com/pdf/page/306/modules/1026/m2_product_manual.pdf",
+   "checked": true
+  },
+  {
+   "id": "rode-lavalier",
+   "brand": "Rode",
+   "model": "Lavalier",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 60.0,
+   "hi": 18000.0,
+   "sens": 21.0,
+   "spl": 110.0,
+   "note": "Condenser",
+   "source": "https://edge.rode.com/pdf/page/297/modules/986/lavalier_product_manual.pdf",
+   "checked": true
+  },
+  {
+   "id": "rode-lavalier-ii",
+   "brand": "Rode",
+   "model": "Lavalier II",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 12.59,
+   "spl": 106.0,
+   "note": "Condenser",
+   "source": "https://edge.rode.com/pdf/page/232/modules/4935/LavalierII_Datasheet_V7.pdf",
+   "checked": true
+  },
+  {
+   "id": "rode-nt5",
+   "brand": "Rode",
+   "model": "NT5",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 12.0,
+   "spl": 143.0,
+   "note": "Condenser",
+   "source": "https://edge.rode.com/pdf/products/79/NT5_Datasheet_05_FA.pdf",
+   "checked": true
+  },
+  {
+   "id": "rode-nt55",
+   "brand": "Rode",
+   "model": "NT55",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": null,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://rode.com/en/microphones/studio-condenser/nt55",
+   "checked": true
+  },
+  {
+   "id": "rode-m5",
+   "brand": "Rode",
+   "model": "M5",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": null,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://rode.com/en/microphones/studio-condenser/m5",
+   "checked": true
+  },
+  {
+   "id": "rode-nt1",
+   "brand": "Rode",
+   "model": "NT1",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": null,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://rode.com/en/microphones/studio-condenser/nt1",
+   "checked": true
+  },
+  {
+   "id": "sanken-cos-11d",
+   "brand": "Sanken",
+   "model": "COS-11D",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 17.8,
+   "spl": 127.0,
+   "note": "Condenser, phantom-powered version",
+   "source": "https://sanken-mic.com/en/product/spec.cfm/5.1105900",
+   "checked": true
+  },
+  {
+   "id": "schoeps-mk-4-with-cmc-6",
+   "brand": "Schoeps",
+   "model": "MK 4 with CMC 6",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 26000.0,
+   "sens": 15.0,
+   "spl": 131.0,
+   "note": "Condenser",
+   "source": "https://schoeps.de/en/products/colette/capsules/cardioids/mk-4.html",
+   "checked": true
+  },
+  {
+   "id": "schoeps-mk-41-with-cmc-6",
+   "brand": "Schoeps",
+   "model": "MK 41 with CMC 6",
+   "kind": "pencil",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 26000.0,
+   "sens": 16.0,
+   "spl": 131.0,
+   "note": "Condenser",
+   "source": "https://schoeps.de/en/products/colette/capsules/supercardioids/mk-41.html",
+   "checked": true
+  },
+  {
+   "id": "schoeps-mk-21-with-cmc-6",
+   "brand": "Schoeps",
+   "model": "MK 21 with CMC 6",
+   "kind": "pencil",
+   "patterns": [
+    "sub"
+   ],
+   "lo": 30.0,
+   "hi": 29000.0,
+   "sens": 14.0,
+   "spl": 131.0,
+   "note": "Condenser, wide cardioid",
+   "source": "https://schoeps.de/en/products/colette/capsules/wide-cardioids/mk-21.html",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-v7",
+   "brand": "sE Electronics",
+   "model": "V7",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 19000.0,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://seelectronics.com/products/v7/",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-v7-mc1-head",
+   "brand": "sE Electronics",
+   "model": "V7 MC1 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 19000.0,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dynamic, for Shure transmitters",
+   "source": "https://seelectronics.com/products/v7-mc1/",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-se7",
+   "brand": "sE Electronics",
+   "model": "sE7",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 19.0,
+   "spl": 136.0,
+   "note": "Condenser",
+   "source": "https://seelectronics.com/products/se7/",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-se8",
+   "brand": "sE Electronics",
+   "model": "sE8",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 25.0,
+   "spl": 139.0,
+   "note": "Condenser",
+   "source": "https://seelectronics.com/products/se8/",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-se2200",
+   "brand": "sE Electronics",
+   "model": "sE2200",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 24.0,
+   "spl": 125.0,
+   "note": "Condenser; maximum level is without the pad",
+   "source": "https://seelectronics.com/products/se2200/",
+   "checked": true
+  },
+  {
+   "id": "se-electronics-x1-s",
+   "brand": "sE Electronics",
+   "model": "X1 S",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 30.0,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://seelectronics.com/products/x1-s/",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-835",
+   "brand": "Sennheiser",
+   "model": "e 835",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 2.7,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.sennheiser.com/en-us/catalog/products/microphones/e-835/e-835-004513",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-845",
+   "brand": "Sennheiser",
+   "model": "e 845",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 1.8,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://www.sennheiser.com/en-nl/catalog/products/microphones/e-845/e-845-s-004516",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-935",
+   "brand": "Sennheiser",
+   "model": "e 935",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 2.8,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/evolution-wired/specifications-e935.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-945",
+   "brand": "Sennheiser",
+   "model": "e 945",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/evolution-wired/specifications-e945.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-965",
+   "brand": "Sennheiser",
+   "model": "e 965",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid",
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 142.0,
+   "note": "Condenser, switchable; figures are without the pad",
+   "source": "https://docs.cloud.sennheiser.com/en-us/evolution-wired/specifications-e965.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmd-835-head",
+   "brand": "Sennheiser",
+   "model": "MMD 835 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 2.1,
+   "spl": 154.0,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmd-845-head",
+   "brand": "Sennheiser",
+   "model": "MMD 845 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 1.6,
+   "spl": 154.0,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mme-865-head",
+   "brand": "Sennheiser",
+   "model": "MME 865 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 1.6,
+   "spl": 154.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmd-935-head",
+   "brand": "Sennheiser",
+   "model": "MMD 935 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 2.5,
+   "spl": 154.0,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmd-945-head",
+   "brand": "Sennheiser",
+   "model": "MMD 945 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 1.8,
+   "spl": 154.0,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmk-965-head",
+   "brand": "Sennheiser",
+   "model": "MMK 965 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid",
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 144.0,
+   "note": "Condenser, switchable; figures are without the pad",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mm-435-head",
+   "brand": "Sennheiser",
+   "model": "MM 435 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 1.8,
+   "spl": 163.0,
+   "note": "Dynamic",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mm-445-head",
+   "brand": "Sennheiser",
+   "model": "MM 445 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 1.6,
+   "spl": 163.0,
+   "note": "Dynamic, high-rejection supercardioid",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mmd-42-1-head",
+   "brand": "Sennheiser",
+   "model": "MMD 42-1 head",
+   "kind": "head",
+   "patterns": [
+    "omni"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 1.8,
+   "spl": 154.0,
+   "note": "Dynamic, reporter's head",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-9002-head",
+   "brand": "Sennheiser",
+   "model": "ME 9002 head",
+   "kind": "head",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 3.35,
+   "spl": 139.0,
+   "note": "Condenser; figures are with the pad on",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-9004-head",
+   "brand": "Sennheiser",
+   "model": "ME 9004 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 1.88,
+   "spl": 145.0,
+   "note": "Condenser; figures are with the pad on",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-9005-head",
+   "brand": "Sennheiser",
+   "model": "ME 9005 head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 2.0,
+   "spl": 145.0,
+   "note": "Condenser; figures are with the pad on",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mic-modules/mic-modules/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-headmic-1",
+   "brand": "Sennheiser",
+   "model": "Headmic 1",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 143.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-headmic-4",
+   "brand": "Sennheiser",
+   "model": "Headmic 4",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 8.0,
+   "spl": 143.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-hs-2",
+   "brand": "Sennheiser",
+   "model": "HS 2",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-hsp-2",
+   "brand": "Sennheiser",
+   "model": "HSP 2",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 2.0,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-hsp-4",
+   "brand": "Sennheiser",
+   "model": "HSP 4",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 4.0,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://www.sennheiser.com/globalassets/digizuite/41829-en-sp_1326_v1.0_hsp_4_product_specification_en.pdf",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-hsp-essential",
+   "brand": "Sennheiser",
+   "model": "HSP Essential",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 2.5,
+   "spl": 148.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-3",
+   "brand": "Sennheiser",
+   "model": "ME 3",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 1.6,
+   "spl": 150.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/headworn-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-2",
+   "brand": "Sennheiser",
+   "model": "ME 2",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 17.0,
+   "spl": 130.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-me-4",
+   "brand": "Sennheiser",
+   "model": "ME 4",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 40.0,
+   "spl": 120.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mke-essential",
+   "brand": "Sennheiser",
+   "model": "MKE Essential",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 140.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mke-1",
+   "brand": "Sennheiser",
+   "model": "MKE 1",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mke-2",
+   "brand": "Sennheiser",
+   "model": "MKE 2",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mke-40",
+   "brand": "Sennheiser",
+   "model": "MKE 40",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 42.0,
+   "spl": 118.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/lavalier-mics/specifications.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-914",
+   "brand": "Sennheiser",
+   "model": "e 914",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.0,
+   "spl": 137.0,
+   "note": "Condenser; figures are without the pad",
+   "source": "https://docs.cloud.sennheiser.com/en-us/evolution-wired/specifications-e914.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-e-614",
+   "brand": "Sennheiser",
+   "model": "e 614",
+   "kind": "pencil",
+   "patterns": [
+    "super"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 3.0,
+   "spl": 139.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/evolution-wired/specifications-e614.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mkh-8040",
+   "brand": "Sennheiser",
+   "model": "MKH 8040",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 30.0,
+   "hi": 50000.0,
+   "sens": 20.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mkh-8000/specs-mkh8040.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mkh-8050",
+   "brand": "Sennheiser",
+   "model": "MKH 8050",
+   "kind": "pencil",
+   "patterns": [
+    "super"
+   ],
+   "lo": 30.0,
+   "hi": 50000.0,
+   "sens": 20.0,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mkh-8000/specs-mkh8050.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mk-4",
+   "brand": "Sennheiser",
+   "model": "MK 4",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 25.0,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://www.sennheiser.com/en-us/catalog/products/microphones/mk-4/mk-4-504298",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mk-8",
+   "brand": "Sennheiser",
+   "model": "MK 8",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "sub",
+    "super",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.1,
+   "spl": null,
+   "note": "Condenser, switchable pattern",
+   "source": "https://www.sennheiser.com/en-us/catalog/products/microphones/mk-8/mk-8-506195",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mkh-416",
+   "brand": "Sennheiser",
+   "model": "MKH 416",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 25.0,
+   "spl": 130.0,
+   "note": "Short shotgun",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mkh-416-mkh-418-s/mkh-416-mkh-418-s/specs-mkh-416.html",
+   "checked": true
+  },
+  {
+   "id": "sennheiser-mkh-8060",
+   "brand": "Sennheiser",
+   "model": "MKH 8060",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 50.0,
+   "hi": 25000.0,
+   "sens": 63.0,
+   "spl": 129.0,
+   "note": "Short shotgun",
+   "source": "https://docs.cloud.sennheiser.com/en-us/mkh-8000/specs-mkh8060.html",
+   "checked": true
+  },
+  {
+   "id": "shure-sm58",
+   "brand": "Shure",
+   "model": "SM58",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 15000.0,
+   "sens": 1.6,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/SM58/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-58a",
+   "brand": "Shure",
+   "model": "Beta 58A",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": 2.6,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/BETA58A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm57",
+   "brand": "Shure",
+   "model": "SM57",
+   "kind": "stand",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 15000.0,
+   "sens": 1.6,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/SM57/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-57a",
+   "brand": "Shure",
+   "model": "Beta 57A",
+   "kind": "stand",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": 2.8,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/BETA57A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm86",
+   "brand": "Shure",
+   "model": "SM86",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 3.15,
+   "spl": 147.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM86/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm87a",
+   "brand": "Shure",
+   "model": "SM87A",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.4,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM87A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-87a",
+   "brand": "Shure",
+   "model": "Beta 87A",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.37,
+   "spl": 140.5,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/BETA87A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-87c",
+   "brand": "Shure",
+   "model": "Beta 87C",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": 2.82,
+   "spl": 139.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/BETA87C/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm8",
+   "brand": "Shure",
+   "model": "KSM8",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": 1.85,
+   "spl": null,
+   "note": "Dual-diaphragm dynamic",
+   "source": "https://pubs.shure.com/view/guide/KSM8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm9",
+   "brand": "Shure",
+   "model": "KSM9",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid",
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.8,
+   "spl": 152.0,
+   "note": "Condenser, switchable pattern",
+   "source": "https://pubs.shure.com/view/guide/KSM9/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm9hs",
+   "brand": "Shure",
+   "model": "KSM9HS",
+   "kind": "handheld",
+   "patterns": [
+    "hyper",
+    "sub"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.99,
+   "spl": 150.9,
+   "note": "Condenser, switchable; figures are for hypercardioid",
+   "source": "https://pubs.shure.com/view/guide/KSM9HS/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm11",
+   "brand": "Shure",
+   "model": "KSM11",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 80.0,
+   "hi": 20000.0,
+   "sens": 3.5,
+   "spl": 149.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/KSM11/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-nexadyne-8-c",
+   "brand": "Shure",
+   "model": "Nexadyne 8/C",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.0,
+   "spl": null,
+   "note": "Dual-engine dynamic",
+   "source": "https://pubs.shure.com/view/guide/NXN8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-nexadyne-8-s",
+   "brand": "Shure",
+   "model": "Nexadyne 8/S",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 2.82,
+   "spl": null,
+   "note": "Dual-engine dynamic",
+   "source": "https://pubs.shure.com/view/guide/NXN8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-pga58",
+   "brand": "Shure",
+   "model": "PGA58",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": 1.79,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/PGA58/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-pga48",
+   "brand": "Shure",
+   "model": "PGA48",
+   "kind": "handheld",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 70.0,
+   "hi": 15000.0,
+   "sens": 2.1,
+   "spl": null,
+   "note": "Dynamic",
+   "source": "https://pubs.shure.com/view/guide/PGA48/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm63",
+   "brand": "Shure",
+   "model": "SM63",
+   "kind": "handheld",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 80.0,
+   "hi": 20000.0,
+   "sens": 1.5,
+   "spl": null,
+   "note": "Dynamic, interview mic",
+   "source": "https://pubs.shure.com/view/guide/SM63/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm58-head",
+   "brand": "Shure",
+   "model": "SM58 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 15000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired SM58 guide",
+   "source": "https://pubs.shure.com/view/guide/SM58/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-58a-head",
+   "brand": "Shure",
+   "model": "Beta 58A head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired Beta 58A sheet",
+   "source": "https://pubs.shure.com/view/guide/BETA58A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm86-head-rpw114",
+   "brand": "Shure",
+   "model": "SM86 head (RPW114)",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired SM86 guide",
+   "source": "https://pubs.shure.com/view/guide/SM86/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm87a-head-rpw116",
+   "brand": "Shure",
+   "model": "SM87A head (RPW116)",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired SM87A guide",
+   "source": "https://pubs.shure.com/view/guide/SM87A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-87a-head-rpw120",
+   "brand": "Shure",
+   "model": "Beta 87A head (RPW120)",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired Beta 87A guide",
+   "source": "https://pubs.shure.com/view/guide/BETA87A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-beta-87c-head-rpw122",
+   "brand": "Shure",
+   "model": "Beta 87C head (RPW122)",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 16000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired Beta 87C guide",
+   "source": "https://pubs.shure.com/view/guide/BETA87C/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm8-head",
+   "brand": "Shure",
+   "model": "KSM8 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 16000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired KSM8 guide",
+   "source": "https://pubs.shure.com/view/guide/KSM8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm9-head",
+   "brand": "Shure",
+   "model": "KSM9 head",
+   "kind": "head",
+   "patterns": [
+    "cardioid",
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Switchable pattern; range is from the wired KSM9 guide",
+   "source": "https://pubs.shure.com/view/guide/KSM9/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm9hs-head",
+   "brand": "Shure",
+   "model": "KSM9HS head",
+   "kind": "head",
+   "patterns": [
+    "hyper",
+    "sub"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Switchable pattern; range is from the wired KSM9HS guide",
+   "source": "https://pubs.shure.com/view/guide/KSM9HS/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm11-head-rpw192-rpw194",
+   "brand": "Shure",
+   "model": "KSM11 head (RPW192, RPW194)",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 80.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Frequency range is from the wired KSM11 guide",
+   "source": "https://pubs.shure.com/view/guide/KSM11/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-nexadyne-8-c-head-rpw200-rpw202",
+   "brand": "Shure",
+   "model": "Nexadyne 8/C head (RPW200, RPW202)",
+   "kind": "head",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 5.62,
+   "spl": null,
+   "note": "Dual-engine dynamic",
+   "source": "https://pubs.shure.com/view/guide/NXN8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-nexadyne-8-s-head-rpw204-rpw206",
+   "brand": "Shure",
+   "model": "Nexadyne 8/S head (RPW204, RPW206)",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": 7.08,
+   "spl": null,
+   "note": "Dual-engine dynamic",
+   "source": "https://pubs.shure.com/view/guide/NXN8/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm35",
+   "brand": "Shure",
+   "model": "SM35",
+   "kind": "headset",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 20000.0,
+   "sens": 1.29,
+   "spl": 151.3,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM35/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-twinplex-th53",
+   "brand": "Shure",
+   "model": "TwinPlex TH53",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.62,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/TH53/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-duraplex-dh5",
+   "brand": "Shure",
+   "model": "DuraPlex DH5",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.5,
+   "spl": 132.0,
+   "note": "Condenser",
+   "source": "https://content-files.shure.com/publications/specSheet/en/duraplex-spec-sheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-mx153",
+   "brand": "Shure",
+   "model": "MX153",
+   "kind": "headset",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 9.0,
+   "spl": 107.0,
+   "note": "Earset condenser",
+   "source": "https://pubs.shure.com/view/guide/MX153/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-twinplex-tl45",
+   "brand": "Shure",
+   "model": "TwinPlex TL45",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.62,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/TwinPlex/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-twinplex-tl46",
+   "brand": "Shure",
+   "model": "TwinPlex TL46",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.1,
+   "spl": 134.0,
+   "note": "Condenser, high sensitivity",
+   "source": "https://pubs.shure.com/view/guide/TwinPlex/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-twinplex-tl47",
+   "brand": "Shure",
+   "model": "TwinPlex TL47",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.62,
+   "spl": 142.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/TwinPlex/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-duraplex-dl4",
+   "brand": "Shure",
+   "model": "DuraPlex DL4",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 7.5,
+   "spl": 132.0,
+   "note": "Condenser",
+   "source": "https://content-files.shure.com/publications/specSheet/en/duraplex-spec-sheet.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-wl183",
+   "brand": "Shure",
+   "model": "WL183",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": 10.0,
+   "spl": 125.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/WL18x/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-wl184",
+   "brand": "Shure",
+   "model": "WL184",
+   "kind": "lavalier",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": 5.96,
+   "spl": 129.5,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/WL18x/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-wl185",
+   "brand": "Shure",
+   "model": "WL185",
+   "kind": "lavalier",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": 5.31,
+   "spl": 130.5,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/WL18x/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-mx202-cardioid",
+   "brand": "Shure",
+   "model": "MX202 cardioid",
+   "kind": "choir",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": 18.0,
+   "spl": 124.0,
+   "note": "Hanging condenser",
+   "source": "https://pubs.shure.com/view/guide/MX200/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-mx202-supercardioid",
+   "brand": "Shure",
+   "model": "MX202 supercardioid",
+   "kind": "choir",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 17000.0,
+   "sens": 21.0,
+   "spl": 123.0,
+   "note": "Hanging condenser",
+   "source": "https://pubs.shure.com/view/guide/MX200/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-centraverse-cvo",
+   "brand": "Shure",
+   "model": "Centraverse CVO",
+   "kind": "choir",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 70.0,
+   "hi": 16000.0,
+   "sens": 22.0,
+   "spl": 120.0,
+   "note": "Hanging condenser",
+   "source": "https://pubs.shure.com/view/guide/CVO/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm81",
+   "brand": "Shure",
+   "model": "SM81",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 5.6,
+   "spl": 136.0,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM81/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm137",
+   "brand": "Shure",
+   "model": "KSM137",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 14.1,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/KSM137/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm141",
+   "brand": "Shure",
+   "model": "KSM141",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid",
+    "omni"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.1,
+   "spl": null,
+   "note": "Condenser, switchable pattern",
+   "source": "https://pubs.shure.com/view/guide/KSM141/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm137",
+   "brand": "Shure",
+   "model": "SM137",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 8.91,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM137/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-pga81",
+   "brand": "Shure",
+   "model": "PGA81",
+   "kind": "pencil",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 40.0,
+   "hi": 18000.0,
+   "sens": 3.8,
+   "spl": 129.5,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/PGA81/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm32",
+   "brand": "Shure",
+   "model": "KSM32",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 16.0,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/KSM32/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm42",
+   "brand": "Shure",
+   "model": "KSM42",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 60.0,
+   "hi": 20000.0,
+   "sens": 14.1,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/KSM42/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-ksm44a",
+   "brand": "Shure",
+   "model": "KSM44A",
+   "kind": "large",
+   "patterns": [
+    "cardioid",
+    "omni",
+    "fig8"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 29.8,
+   "spl": null,
+   "note": "Condenser, switchable; sensitivity is for cardioid",
+   "source": "https://pubs.shure.com/view/guide/KSM44A/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm27",
+   "brand": "Shure",
+   "model": "SM27",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 14.13,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/SM27/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-pga27",
+   "brand": "Shure",
+   "model": "PGA27",
+   "kind": "large",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 20.0,
+   "hi": 20000.0,
+   "sens": 17.8,
+   "spl": null,
+   "note": "Condenser",
+   "source": "https://pubs.shure.com/view/guide/PGA27/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-vp82",
+   "brand": "Shure",
+   "model": "VP82",
+   "kind": "shotgun",
+   "patterns": [
+    "shotgun"
+   ],
+   "lo": 90.0,
+   "hi": 20000.0,
+   "sens": 15.8,
+   "spl": 131.5,
+   "note": "Short shotgun",
+   "source": "https://pubs.shure.com/view/guide/VP82/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "shure-sm7b",
+   "brand": "Shure",
+   "model": "SM7B",
+   "kind": "stand",
+   "patterns": [
+    "cardioid"
+   ],
+   "lo": 50.0,
+   "hi": 20000.0,
+   "sens": null,
+   "spl": null,
+   "note": "Dynamic, broadcast",
+   "source": "https://pubs.shure.com/view/guide/SM7B/en-US.pdf",
+   "checked": true
+  },
+  {
+   "id": "sony-ecm-77b",
+   "brand": "Sony",
+   "model": "ECM-77B",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 2.51,
+   "spl": 120.0,
+   "note": "Condenser",
+   "source": "https://pro.sony/en_SG/products/lavalier-and-headset-microphones/ecm-77b",
+   "checked": false
+  },
+  {
+   "id": "sony-ecm-88b",
+   "brand": "Sony",
+   "model": "ECM-88B",
+   "kind": "lavalier",
+   "patterns": [
+    "omni"
+   ],
+   "lo": null,
+   "hi": null,
+   "sens": 2.51,
+   "spl": 125.0,
+   "note": "Condenser",
+   "source": "https://pro.sony/en_PK/products/lavalier-and-headset-microphones/ecm-88b",
+   "checked": false
+  },
+  {
+   "id": "telefunken-m80",
+   "brand": "Telefunken",
+   "model": "M80",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 1.54,
+   "spl": 135.0,
+   "note": "Dynamic",
+   "source": "https://www.telefunken-elektroakustik.com/product/m80-standard/",
+   "checked": false
+  },
+  {
+   "id": "telefunken-m81",
+   "brand": "Telefunken",
+   "model": "M81",
+   "kind": "handheld",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 1.54,
+   "spl": 135.0,
+   "note": "Dynamic",
+   "source": "https://www.telefunken-elektroakustik.com/products/m81",
+   "checked": false
+  },
+  {
+   "id": "telefunken-m81-wh-head",
+   "brand": "Telefunken",
+   "model": "M81-WH head",
+   "kind": "head",
+   "patterns": [
+    "super"
+   ],
+   "lo": 50.0,
+   "hi": 18000.0,
+   "sens": 1.54,
+   "spl": 135.0,
+   "note": "Dynamic, for Shure transmitters",
+   "source": "https://www.telefunken-elektroakustik.com/product/m81-wh/",
+   "checked": false
+  }
+ ]
+}

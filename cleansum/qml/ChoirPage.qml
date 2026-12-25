@@ -1,0 +1,43 @@
+import QtQuick
+import QtQuick.Layouts
+import CleanSum
+
+ColumnLayout {
+    id: root
+    signal libraryRequested
+    readonly property bool wide: width > 900
+    spacing: 14
+
+    Title { level: 1; text: Planner.r.head ?? ""; Layout.fillWidth: true }
+    Note { text: Planner.r.sub ?? ""; font.pixelSize: 16; Layout.fillWidth: true }
+    Flow {
+        Layout.fillWidth: true
+        spacing: 8
+        Btn { text: qsTr("12 across the front"); onClicked: Planner.act("p12") }
+        Btn { text: qsTr("12 in three rows"); onClicked: Planner.act("p12r") }
+        Btn { text: qsTr("One per section"); strong: true; onClicked: Planner.act("p4") }
+        Btn { text: qsTr("Stereo pair"); onClicked: Planner.act("p2") }
+        Btn { text: qsTr("All on stands"); onClicked: Planner.act("stand") }
+        Btn { text: qsTr("All hanging"); onClicked: Planner.act("hang") }
+    }
+    GridLayout {
+        Layout.fillWidth: true
+        columns: root.wide ? 2 : 1
+        columnSpacing: 32
+        rowSpacing: 20
+        ChoirMap { Layout.fillWidth: true; Layout.alignment: Qt.AlignTop }
+        MicPanel {
+            Layout.preferredWidth: root.wide ? 310 : root.width
+            Layout.maximumWidth: root.wide ? 310 : 100000
+            Layout.alignment: Qt.AlignTop
+            onLibraryRequested: root.libraryRequested()
+        }
+    }
+    Figures {}
+    GainSection {}
+    HelpSection {}
+    Section { title: qsTr("Checks on this layout"); Issues {} }
+    VoiceSection {}
+    CapsuleSection {}
+    RoomSection {}
+}

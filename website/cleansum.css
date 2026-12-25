@@ -1,0 +1,3 @@
+/* Only what the Sonasync theme does not have. */
+.hero-art { padding: 10px; }
+.shot { display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border); }

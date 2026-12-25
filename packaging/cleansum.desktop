@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=CleanSum
+Comment=Mic coverage, phase and feedback planner for live sound
+Exec=cleansum %f
+Icon=cleansum
+Terminal=false
+Categories=AudioVideo;Audio;
+MimeType=application/x-cleansum;
+Keywords=microphone;choir;feedback;phase;
