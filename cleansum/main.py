@@ -4,7 +4,7 @@ import os
 import sys
 from pathlib import Path
 
-from PySide6.QtCore import QStandardPaths, Qt, QTimer, QUrl
+from PySide6.QtCore import QEvent, QObject, QStandardPaths, Qt, QTimer, QUrl
 from PySide6.QtGui import QGuiApplication, QIcon
 from PySide6.QtQml import QQmlApplicationEngine, qmlRegisterSingletonInstance, qmlRegisterType
 
@@ -13,6 +13,21 @@ from .planner import Planner
 from .plots import Plot
 
 HERE = Path(__file__).resolve().parent
+
+
+class FileOpener(QObject):
+    """macOS hands over a double-clicked plan as an event, not on the command line."""
+
+    def __init__(self, planner, app):
+        super().__init__(app)
+        self.planner = planner
+        app.installEventFilter(self)
+
+    def eventFilter(self, _target, e):
+        if e.type() == QEvent.Type.FileOpen and e.file():
+            self.planner.open(e.file())
+            return True
+        return False
 
 
 def main(argv=None):
@@ -33,6 +48,7 @@ def main(argv=None):
     folder = QStandardPaths.writableLocation(QStandardPaths.StandardLocation.GenericDataLocation)
     planner = Planner(None if shots else Path(folder) / APP)
     Plot.planner = planner
+    FileOpener(planner, app)
     qmlRegisterSingletonInstance(Planner, "CleanSum", 1, 0, "Planner", planner)
     qmlRegisterType(Plot, "CleanSum", 1, 0, "Plot")
     engine = QQmlApplicationEngine()

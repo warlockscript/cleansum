@@ -102,9 +102,9 @@ class Plot(QQuickPaintedItem):
 
     def paint(self, p):
         p.setRenderHint(QPainter.RenderHint.Antialiasing)
+        self._spots = None
         if self.width() < 40 or self.height() < 20 or not self.planner.ready(self._kind):
             return
-        self._spots = None
         if self._kind.startswith("sweep"):
             self.bars(p, int(self._kind[5:]))
         else:
@@ -151,10 +151,11 @@ class Plot(QQuickPaintedItem):
         vals = [d[("bad", "spread", "nom")[which]] for d in data]
         fmt = str if which == 0 else f1
         now, n, h = self.planner.calc["res"]["open"], len(vals), self.height()
+        base = len(N.parts(self.planner.s["c"]))
         w, top = self.width() / n, max(*vals, 0.1)
         for i, v in enumerate(vals):
             hot = i + 1 == now
-            strong = hot or i == 3
+            strong = hot or i + 1 == base
             y = min(24 + (h - 46) * (1 - v / top), h - 23)
             path = QPainterPath()
             path.addRoundedRect(QRectF(i * w + 1, y, w - 3, h - 18 - y), 4, 4)
@@ -331,7 +332,7 @@ class Plot(QQuickPaintedItem):
                 p.setBrush(self.c("ink" if g == "clean" else "coloured"))
                 p.drawEllipse(QPointF(x, y), r, r)
             if r > 6:
-                self.text(p, x, y, N.PARTS[q["s"]][0], {"clean": "bg", "hollow": "ink", "coloured": "onhot"}[g], r * 1.1, True, "mid")
+                self.text(p, x, y, q["tag"], {"clean": "bg", "hollow": "ink", "coloured": "onhot"}[g], r * 1.1, True, "mid")
             if i == s["singer"]:
                 p.setBrush(Qt.BrushStyle.NoBrush)
                 p.setPen(QPen(white if wet else self.c("ink"), 2))

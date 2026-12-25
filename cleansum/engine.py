@@ -36,6 +36,7 @@ TYPES = {
     "shotgun": {"name": "Choir: shotgun", "a": "shotgun", "reach": 100, "poses": ["over"]},
     "choir": {"name": "Choir: small hanging mic", "a": "cardioid", "reach": 100, "poses": ["over"]},
 }
+WORN = ("lav", "headset")  # these sit on one singer, not on a stand
 POSES = {
     "mouth": "At the mouth",
     "low": "Lowered, pointing at the floor",
@@ -44,6 +45,7 @@ POSES = {
     "over": "1 m out, above head height",
 }
 PARTS = [("S", "Soprano"), ("A", "Alto"), ("T", "Tenor"), ("B", "Bass")]
+GROUPS = {"choir": ("Choir", 0), "quartet": ("Quartet", 4), "trio": ("Trio", 3), "duet": ("Duet", 2), "solo": ("Solo", 1)}
 
 
 def db(p):
@@ -209,23 +211,45 @@ def level(pts, mics, room):
 
 # ---- choir ---------------------------------------------------------------
 
+def small(c):
+    """How many singers a solo to quartet has; 0 for a choir."""
+    return GROUPS[c.get("group", "choir")][1]
+
+
+def shape(c):
+    """The choir settings that apply: a small group is one row with no sections."""
+    return {**c, "across": 1, "rows": 1, "gap": 0} if small(c) else c
+
+
+def parts(c):
+    """Short and full name of each section, or of each singer in a small group."""
+    return [(str(i + 1), f"Singer {i + 1}") for i in range(small(c))] or PARTS
+
+
 def width(c):
-    return 4 * c["across"] * c["spacing"] + 3 * c["gap"]
+    c, n = shape(c), len(parts(c))
+    return n * c["across"] * c["spacing"] + (n - 1) * c["gap"]
 
 
 def choir(c):
-    out, n = [], 4 * c["across"]
-    w = (n - 1) * c["spacing"] + 3 * c["gap"]
+    """Everyone singing. "moved" holds how far each one stands from the even grid."""
+    c, tags, moved = shape(c), parts(c), c.get("moved", {})
+    out, n = [], len(tags) * c["across"]
+    w = (n - 1) * c["spacing"] + (len(tags) - 1) * c["gap"]
     for row in range(c["rows"]):
         for i in range(n):
             s = i // c["across"]
-            out.append({"s": s, "row": row, "i": i,
-                        "p": (i * c["spacing"] + s * c["gap"] - w / 2, row * c["depth"], 1.5 + row * c["rise"])})
+            dx, dy = moved.get(str(len(out)), (0, 0))
+            y = row * c["depth"] + dy
+            step = min(c["rows"] - 1, max(0, round(y / c["depth"]))) if dy else row  # the riser they now stand on
+            out.append({"s": s, "row": row, "i": i, "tag": tags[s][0],
+                        "p": (i * c["spacing"] + s * c["gap"] - w / 2 + dx, y, 1.5 + step * c["rise"])})
     return out
 
 
 def aim(c, y, z):
     """Tilt, in degrees, that points a mic at the middle of the choir's depth."""
+    c = shape(c)
     back, bz = (c["rows"] - 1) * c["depth"] * 0.6, 1.5 + (c["rows"] - 1) * c["rise"] * 0.6
     return math.floor(math.atan2(z - bz, back - y) / RAD + 0.5)
 
@@ -234,8 +258,14 @@ def aim(c, y, z):
 MOUNTS = {"stand": ("On a stand", 2.2, 4.0), "hang": ("Hanging from above", 3.0, 12.0)}
 
 
+def highest(m):
+    """How high this mic can be. A worn one is wherever its singer is."""
+    return 12.0 if m["type"] in WORN else MOUNTS[m["mount"]][2]
+
+
 def mount(m, how, c):
     """Put a mic on a stand or hang it, at a usual height, aimed at the choir."""
+    c = shape(c)
     m["mount"], m["z"] = how, MOUNTS[how][1]
     m["tilt"] = max(-90, min(90, aim(c, m["y"], m["z"]))) if m["y"] < (c["rows"] - 1) * c["depth"] * 0.6 else 90
 
@@ -243,6 +273,9 @@ def mount(m, how, c):
 def mic(**o):
     return {"type": "pencil", "mount": "stand", "x": 0.0, "y": -1.0, "z": 2.2, "az": 0, "tilt": 25, "pattern": "cardioid",
             "gain": 0.0, "pol": 1, "delay": 0.0, "on": True, "model": "", **o}
+
+
+CLOSE = 0.3  # m from a soloist's mouth to their own mic
 
 
 def cm(v):
@@ -256,6 +289,13 @@ def spread(c, n, y=-1.0, z=2.2, tilt=None):
     if tilt is None:
         tilt = aim(c, y, z)
     return [mic(x=cm(-w / 2 + w * (i + 0.5) / n), y=y, z=z, tilt=tilt) for i in range(n)]
+
+
+def each(c):
+    """The usual starting point: a mic per section, or a close one per singer."""
+    if not small(c):
+        return spread(c, 4)
+    return [mic(type="wired", x=cm(q["p"][0]), y=cm(q["p"][1] - CLOSE), z=1.5, tilt=0) for q in choir(c)]
 
 
 def assess(mics, singers, room):
@@ -296,7 +336,7 @@ def pair(p, a, b):
 
 def proximity(pattern, r, f=100):
     """Bass lift on axis, dB."""
-    b = 1 - PATTERNS[pattern][1]
+    b, r = 1 - PATTERNS[pattern][1], max(r, 0.03)  # the same closest distance as paths()
     return float(db(1 + (b * C / (2 * math.pi * f * r)) ** 2))
 
 
@@ -368,6 +408,11 @@ def reach_of(p):
     return p.get("reach") or TYPES[p["type"]]["reach"]
 
 
+def worked(p, reach):
+    """The performer with the page's mouth-to-mic distance, which only handhelds follow."""
+    return {**p, "reach": reach} if p["type"] in ("wired", "wireless") else p
+
+
 def hop(p, x, y, wx, wy):
     """Distance and amplitude from wedges to one mic. x, y, wx, wy broadcast."""
     m = held(p)
@@ -397,7 +442,7 @@ def power(performers, wedges):
 
 def loop(on, wedges, ref, margin=10.0, reach=5, automix=False):
     """Loop gain with these mics open, after tuning with ref to -margin dB."""
-    on = [dict(p, reach=reach) if TYPES[p["type"]]["reach"] == 5 and p["type"] != "headset" else p for p in on]
+    on = [worked(p, reach) for p in on]
     share = 1 / len(on) if automix else 1
     base = power([ref], wedges)
 

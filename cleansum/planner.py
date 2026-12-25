@@ -18,7 +18,6 @@ LIGHT = {"bg": "#ffffff", "ink": "#1f1126", "mute": "#665a6d", "line": "#e3dce6"
          "stage": "#f6f1f8", "panel": "#ece2f1", "grid": "#d9cbe0", "wave": "#1f6fc4", "hotfill": "#ff5a4a", "onhot": "#1f0a08", "coloured": "#ffb3a9"}
 DARK = {"bg": "#170c1c", "ink": "#f3ebf6", "mute": "#b3a4ba", "line": "#3b2a43", "soft": "#231429", "hot": "#ff6f60", "plum": "#c9a2e0",
         "stage": "#24102c", "panel": "#2e1738", "grid": "#46304f", "wave": "#7fc0ff", "hotfill": "#ff5a4a", "onhot": "#1f0a08", "coloured": "#ffb3a9"}
-WORN = ("lav", "headset")
 PAGES = ("choir", "wireless", "why")
 
 
@@ -28,6 +27,7 @@ def names(pairs):
 
 # what the drop-down lists offer
 LISTS = {
+    "groups": names((k, t[0]) for k, t in N.GROUPS.items()),
     "modes": names(state.MODES.items()),
     "types": names((k, t["name"]) for k, t in N.TYPES.items()),
     "patterns": names((k, t[0]) for k, t in N.PATTERNS.items()),
@@ -117,7 +117,8 @@ class Planner(QObject):
         self._dark, self._playing, self._page, self._rev, self._job = False, True, "choir", 0, 0
         self.s, self.past, self.singers, self.calc, self._r, self._v = state.default(), [], [], {}, {}, {}
         self._sweep_key, self._drag, self._find, self._kind = None, None, "", ""
-        self._live = False
+        self._live, self._held_top, self._grab = False, None, 0.0
+        self._keys, self._from, self._mixing = "mic", None, False  # what the arrow keys move, where a press began, sound being made
         self.pool, self.player = ThreadPoolExecutor(1), sound.Player()
         self.fine = QTimer(self, singleShot=True, interval=60)
         self.fine.timeout.connect(lambda: self._start_map(True))
@@ -170,6 +171,8 @@ class Planner(QObject):
         return -min(3, self.s["area"]["d"] / 2)
 
     def top(self):
+        if self._held_top:  # the map must not rescale under a mic being dragged
+            return self._held_top
         return max(4, math.ceil(max((m["z"] for m in self.s["mics"]), default=0) + 0.5))
 
     def extent(self):
@@ -184,8 +187,8 @@ class Planner(QObject):
         return p[0] + a["w"] / 2, a["d"] + self.y0() - p[1]
 
     def room(self):
-        c = self.s["c"]
-        return {**self.s["room"], "wallY": max(self.y0() + self.s["area"]["d"], (c["rows"] - 1) * c["depth"] + 0.4)}
+        back = max(q["p"][1] for q in N.choir(self.s["c"]))
+        return {**self.s["room"], "wallY": max(self.y0() + self.s["area"]["d"], back + 0.4)}
 
     # ---- computing ----
     def refresh(self):
@@ -207,14 +210,14 @@ class Planner(QObject):
             self._start_map(False)
 
     def _do_choir(self, r, m, _p):
-        s, room, c = self.s, self.room(), self.s["c"]
+        s, room, c = self.s, self.room(), N.shape(self.s["c"])
         key = json.dumps([c, room])
-        if key != self._sweep_key:
+        if key != self._sweep_key and not (self._drag and "sweep" in self.calc):  # caught up when a dragged singer is let go
             self._sweep_key = key
             self.calc["sweep"] = [N.assess(N.spread(c, n), self.singers, room) for n in range(1, 13)]
         res = self.calc["res"] = N.assess(s["mics"], self.singers, room)
         on = [q for q in s["mics"] if q["on"]]
-        r.update(advice.choir(s, self.singers, room, res, self.calc["sweep"]))
+        r.update(advice.choir(s, self.singers, res, N.assess(N.each(c), self.singers, room)))
         r["gains"], r["voice"], r["total"] = advice.gains(s["mics"]), advice.voice(s, self.singers, res), len(self.singers)
         who = self.singers[s["singer"]]
         self.calc["raw"] = None
@@ -222,10 +225,11 @@ class Planner(QObject):
             f = N.log_freqs(100, 8000, 400)
             co, pw = N.mix(who["p"], on, room, f)
             self.calc["raw"], self.calc["heard"] = (f, N.db(co[:, 0] / pw[:, 0])), N.curves(who["p"], on, room)[:, 0]
-        across = 4 * c["across"]
-        col = np.array(res["lev"]).reshape(c["rows"], across).mean(0)
-        self.calc["evenX"], self.calc["evenY"] = [q["p"][0] for q in self.singers[:across]], col - col.mean()
-        self.calc["evenT"] = [(float(np.mean([q["p"][0] for q in self.singers if q["s"] == i])), n[1]) for i, n in enumerate(N.PARTS)]
+        col, x = (np.array(v).reshape(c["rows"], -1).mean(0) for v in (res["lev"], [q["p"][0] for q in self.singers]))
+        order = np.argsort(x)  # singers can be moved past each other
+        self.calc["evenX"], self.calc["evenY"] = x[order], (col - col.mean())[order]
+        self.calc["evenT"] = [(float(np.mean([q["p"][0] for q in self.singers if q["s"] == i])), n[1]) for i, n in enumerate(N.parts(c))]
+        r.update(small=N.small(c) > 0, moved=bool(c["moved"]), base=len(N.parts(c)), each="One per singer" if N.small(c) else "One per section")
         w, d = self.extent()
         r.update(mapW=w, mapD=d, side=s["u"]["view"] == "side", wet=s["u"]["mode"] == "wave" and bool(on), area=f"{s['area']['w'] * s['area']['d']:g} m²")
         dead = 0
@@ -244,7 +248,7 @@ class Planner(QObject):
         r["micTitle"] = f"Mic {s['sel'] + 1}" if m else "No mic selected"
         if m:
             near = advice.nearest(m, self.singers)
-            r.update(micRead=f"{near:.2f} m to the nearest singer", micModel=advice.name(m), caps=advice.capsule(m, near), topZ=N.MOUNTS[m["mount"]][2],
+            r.update(micRead=f"{near:.2f} m to the nearest singer", micModel=advice.name(m), caps=advice.capsule(m, near), topZ=N.highest(m),
                      patternTitle=f"{N.PATTERNS[m['pattern']][0]} pickup, mic {s['sel'] + 1}", stands=m["type"] in library.CHOIR or m["type"] == "wired")
         side, ears = r["side"], []
         for q in on:
@@ -267,6 +271,7 @@ class Planner(QObject):
         r.update(texts)
         r.update(mapW=a["w"], mapD=a["d"], area=f"{a['w'] * a['d']:g} m²", isPerf=p is not None, wet=False, wavenumber=2 * math.pi * 500 / N.C)
         q = self.picked()
+        p = N.worked(p, s["w"]["reach"]) if p else None
         r["pickTitle"] = f"{'Performer' if p else 'Wedge'} {int(s['ws'][1:]) + 1}" if q else "Nothing selected"
         r["pickRead"] = "Drag it on the map"
         if p:
@@ -303,7 +308,7 @@ class Planner(QObject):
             return
         w, d = self.extent()
         m, u = self.mic(), self.s["u"]
-        job = {"w": w, "d": d, "mode": u["mode"], "f": u["f"], "side": u["view"] == "side", "room": self.room(), "c": dict(self.s["c"]),
+        job = {"w": w, "d": d, "mode": u["mode"], "f": u["f"], "side": u["view"] == "side", "room": self.room(), "c": dict(N.shape(self.s["c"])),
                "y0": self.y0(), "top": self.top(), "at": m["x"] if m else 0.0, "mics": on}
         size = {"wave": (150, 480), "tone": (90, 260), "comb": (22, 60)}.get(u["mode"], (60, 160))
         if fine:
@@ -340,7 +345,7 @@ class Planner(QObject):
         kind, key = path.split(".")
         s = self.s
         if kind == "count":
-            self._count(key, int(clamp(round(float(value)), 1, 64)))
+            self._count(key, round(clamp(float(value), 1, 64)))
             self._finish(live)
             return
         o = {"mic": self.mic(), "perf": self.performer()}.get(kind, s.get(kind))
@@ -350,6 +355,14 @@ class Planner(QObject):
             o["pol"] = -1 if value else 1
         elif path == "u.lf":
             o["f"] = round(100 * 80 ** clamp(float(value), 0, 1))
+        elif path == "c.group":
+            if value not in N.GROUPS or value == o["group"]:
+                return
+            if (value == "choir") != (o["group"] == "choir"):
+                o["spacing"] = 0.65 if value == "choir" else 1.0  # 1 m keeps close mics at 3:1
+            o.update(group=value, moved={})
+            s["singer"] = 0
+            self._mics(N.each(o))
         elif path == "mic.mount":
             N.mount(o, value, s["c"])
         elif path == "mic.type":
@@ -363,9 +376,14 @@ class Planner(QObject):
         elif key in state.LIMITS.get(kind, {}):
             lo, hi = state.LIMITS[kind][key]
             v = clamp(float(value), lo, hi)
+            if path == "mic.z":
+                v = min(v, N.highest(o))
             o[key] = int(round(v)) if (kind, key) in state.WHOLE else round(v, 3)
             if path == "u.shade":
                 self._shade(v)
+            elif path in ("c.across", "c.rows"):  # other people now, unless this drag came back to where it began
+                was = json.loads(self.last)["c"]
+                o["moved"] = was["moved"] if all(was[q] == o[q] for q in ("across", "rows")) else {}
         else:
             o[key] = value
         self._finish(live)
@@ -388,12 +406,12 @@ class Planner(QObject):
         items = was[key][:n]
         if key == "mics":
             pick = was["mics"][was["sel"]] if was["mics"] else N.spread(s["c"], 1)[0]
-            if pick["type"] in WORN:  # a worn mic belongs to one singer, so do not copy it
+            if pick["type"] in N.WORN:  # a worn mic belongs to one singer, so do not copy it
                 pick = N.spread(s["c"], 1)[0]
             items += [{**pick, "on": True} for _ in range(n - len(items))]
-            free = [m for m in items if m["type"] not in WORN]
+            free = [m for m in items if m["type"] not in N.WORN]
             for m, even in zip(free, N.spread(s["c"], len(free)) if free else []):
-                m.update(x=even["x"], y=pick["y"], z=min(pick["z"], N.MOUNTS[m["mount"]][2]), tilt=pick["tilt"], az=0)
+                m.update(x=even["x"], y=pick["y"], z=min(pick["z"], N.highest(m)), tilt=pick["tilt"], az=0)
             s.update(mics=items, sel=min(was["sel"], n - 1))
             if s["u"]["shade"]:
                 self._shade(s["u"]["shade"])
@@ -413,7 +431,7 @@ class Planner(QObject):
         m.update(type=kind, pattern=N.TYPES[kind]["a"], model="")
         if kind == "choir":
             N.mount(m, "hang", self.s["c"])
-        if kind in WORN:  # worn by the nearest singer
+        if kind in N.WORN:  # worn by the nearest singer
             x, y, z = min((q["p"] for q in N.choir(self.s["c"])), key=lambda p: math.dist(p, N.pos(m)))
             m.update({"x": r2(x), "y": r2(y - 0.1), "z": r2(z - 0.17), "tilt": -80} if kind == "lav"
                      else {"x": r2(x + 0.03), "y": r2(y - 0.04), "z": r2(z), "tilt": 0}, mount="stand")
@@ -424,21 +442,29 @@ class Planner(QObject):
             u = 0.5 + 0.5 * math.cos(math.pi * m["x"] / half)
             m["gain"] = round(v * (u - 1) if v >= 0 else v * u, 1) + 0.0
 
+    def _edited(self):
+        return any(v != self.s[k] for k, v in json.loads(self.last).items() if k not in ("sel", "singer", "ws"))
+
     @Slot()
     def commit(self):
-        """End of an edit: one undo step, and save."""
+        """End of an edit: one undo step, and save. Only picking something is no edit."""
         self._live = False
         now = json.dumps(self.s)
         if now != self.last:
-            self.past = [*self.past[-79:], self.last]
+            if self._edited():
+                self.past = [*self.past[-79:], self.last]
             self.last = now
             self._store()
         self.soon.start()
 
     @Slot()
     def undo(self):
-        if self.past:
-            self.last = self.past.pop()
+        self._drag = self._held_top = None  # letting go afterwards must not put the change back
+        self._live = False
+        half = self._edited()  # in the middle of a drag, only that drag is taken back
+        if half or self.past:
+            if not half:
+                self.last = self.past.pop()
             self.s = json.loads(self.last)
             self._store()
             self.soon.start()
@@ -460,8 +486,13 @@ class Planner(QObject):
     def act(self, name):
         s, c = self.s, self.s["c"]
         m, p = self.mic(), self.performer()
+        self._drag = self._held_top = None
         if name in ("p12", "p4", "p2"):
             self._mics(N.spread(c, int(name[1:])))
+        elif name == "each":
+            self._mics(N.each(c))
+        elif name == "lineup":
+            c["moved"] = {}
         elif name == "p12r":
             self._mics([q for r in range(3) for q in N.spread(c, 4, y=r2(r * c["depth"] - 0.6), z=r2(2 + r * c["rise"]), tilt=35)])
         elif name == "hang" or name == "stand":
@@ -577,7 +608,7 @@ class Planner(QObject):
         held = ("mic", self.s["sel"]) if which == "choir" else (self.s["ws"][0], int(self.s["ws"][1:]))
 
         def far(q):  # where several overlap, the selected one wins, then mics over singers
-            return math.hypot(q[0] - x, q[1] - y) - (6 if q[2:] == held else 0) + (0.1 if q[2] == "singer" else 0)
+            return math.hypot(q[0] - x, q[1] - y) - (6 if q[2:] == held else 0) + (0.1 if q[2] == "singer" else 0) - (0.05 if q[2:] == ("singer", self.s["singer"]) else 0)
 
         best = min(((far(q), q) for q in self._spots(which, k)), default=None, key=lambda q: q[0])
         if not best or best[0] > 24:
@@ -589,7 +620,9 @@ class Planner(QObject):
             self.s["sel"] = i
         else:
             self.s["ws"] = f"{kind}{i}"
-        self._drag = None if kind == "singer" else (which, k, px - x, py - y)
+        self._drag, self._from = (which, k, px - x, py - y), (x, y) if kind == "singer" else None
+        self._keys = "singer" if kind == "singer" else "mic"
+        self._held_top = self.top() if which == "choir" else None
         self.soon.start()
         return True
 
@@ -597,6 +630,9 @@ class Planner(QObject):
     def drag(self, x, y):
         if not self._drag:
             return
+        if self._from and math.dist(self._from, (x, y)) < 4:
+            return  # a click that shook a little only picks the singer
+        self._from = None
         which, k, ox, oy = self._drag
         self._place(which, (x + ox) / k, (y + oy) / k)
         self._live = True
@@ -604,27 +640,46 @@ class Planner(QObject):
 
     @Slot()
     def drop(self):
-        self._drag = None
+        self._drag = self._held_top = None
         self.commit()
 
     def _place(self, which, x, y):
         s = self.s
         if which == "wire":
             a, o = s["warea"], self.picked()
-            o.update(x=r2(clamp(x, 0, a["w"]) - a["w"] / 2), y=r2(a["d"] - 1 - clamp(y, 0, a["d"])))
+            if o:
+                o.update(x=r2(clamp(x, 0, a["w"]) - a["w"] / 2), y=r2(a["d"] - 1 - clamp(y, 0, a["d"])))
             return
         a, m = s["area"], self.mic()
-        if s["u"]["view"] == "side":
-            m.update(y=r2(clamp(x, 0, a["d"]) + self.y0()), z=r2(clamp(self.top() - y, 0.1, N.MOUNTS[m["mount"]][2])))
+        if self._keys == "singer":
+            self._place_singer(x, y)
+        elif not m:
+            return
+        elif s["u"]["view"] == "side":
+            m.update(y=r2(clamp(x, 0, a["d"]) + self.y0()), z=r2(clamp(self.top() - y, 0.1, N.highest(m))))
         else:
             m.update(x=r2(clamp(x, 0, a["w"]) - a["w"] / 2), y=r2(a["d"] + self.y0() - clamp(y, 0, a["d"])))
+
+    def _place_singer(self, x, y):
+        """From the side a singer only moves back and forth: the risers set the height."""
+        s, a, i = self.s, self.s["area"], self.s["singer"]
+        home, now = (N.choir(c)[i]["p"] for c in ({**s["c"], "moved": {}}, s["c"]))
+        if s["u"]["view"] == "side":
+            px, py = now[0], clamp(x, 0, a["d"]) + self.y0()
+        else:
+            px, py = clamp(x, 0, a["w"]) - a["w"] / 2, a["d"] + self.y0() - clamp(y, 0, a["d"])
+        by = [r2(px - home[0]), r2(py - home[1])]
+        s["c"]["moved"] = {k: v for k, v in {**s["c"]["moved"], str(i): by}.items() if any(v)}
 
     @Slot(str, float, float)
     def nudge(self, which, dx, dy):
         o = self.mic() if which == "choir" else self.picked()
-        if not o:
+        singer = which == "choir" and self._keys == "singer"
+        if not o and not singer:
             return
-        if which == "choir":
+        if singer:
+            x, y = self.to_map(N.choir(self.s["c"])[self.s["singer"]]["p"])
+        elif which == "choir":
             x, y = self.to_map(N.pos(o))
         else:
             x, y = o["x"] + self.s["warea"]["w"] / 2, self.s["warea"]["d"] - 1 - o["y"]
@@ -633,16 +688,16 @@ class Planner(QObject):
 
     @Slot("QVariant", float, float, result=bool)
     def pressGain(self, plot, x, y):
-        hit = min(((math.hypot(a - x, b - y), i) for a, b, i in plot.gain_points()), default=(99, 0))
+        hit = min(((math.hypot(a - x, b - y), i, b - y) for a, b, i in plot.gain_points()), default=(99, 0, 0))
         if hit[0] > 24:
             return False
-        self.s["sel"] = hit[1]
+        self.s["sel"], self._grab = hit[1:]
         self.soon.start()
         return True
 
     @Slot(float)
     def dragGain(self, y):
-        self.put("mic.gain", round((12 - (y - 20) / 6) * 2) / 2, True)
+        self.put("mic.gain", round((12 - (y + self._grab - 20) / 6) * 2) / 2, True)
 
     @Slot(float)
     def nudgeGain(self, step):
@@ -652,19 +707,38 @@ class Planner(QObject):
     # ---- sound ----
     @Slot(bool)
     def play(self, four=False):
+        if self._mixing:
+            return
         s, singers, room = copy.deepcopy(self.s), list(self.singers), self.room()
-        on = N.spread(s["c"], 4) if four else [m for m in s["mics"] if m["on"]]
+        c = N.shape(s["c"])
+        on = N.each(c) if four else [m for m in s["mics"] if m["on"]]
         if not on:
             self.message.emit("Open a mic first.")
             return
         only = singers[s["singer"]] if s["u"]["solo"] else None
         self.message.emit("Mixing the voices…")
-        label = "one mic per section" if four else "this layout"
-        self.pool.submit(lambda: self._soundDone.emit(sound.render(on, singers, room, s["c"]["across"], s["c"]["rows"], only), label))
+        label = f"one mic per {'singer' if N.small(c) else 'section'}" if four else "this layout"
+        self._mixing = True
+
+        def run():
+            try:
+                out = sound.render(on, singers, room, c["across"], c["rows"], only)
+            except (ArithmeticError, ValueError, MemoryError):
+                out = None
+            self._soundDone.emit(out, label)
+
+        self.pool.submit(run)
 
     @Slot(object, str)
     def _sound_done(self, samples, label):
-        ok = self.player.play(samples)
+        self._mixing = False
+        try:
+            if samples is None:
+                raise RuntimeError
+            ok = self.player.play(samples)
+        except (OSError, RuntimeError):  # no sound device, or no room for the file
+            self.message.emit("The sound could not be played. Check this computer's sound output.")
+            return
         self.message.emit(f"Playing {label}. Synthesised voices, matched in loudness." if ok
                           else "No sound player was found. Install pipewire, pulseaudio-utils or alsa-utils.")
 
@@ -704,7 +778,11 @@ class Planner(QObject):
     def _restore(self):
         if not self.folder:
             return
-        self.folder.mkdir(parents=True, exist_ok=True)
+        try:
+            self.folder.mkdir(parents=True, exist_ok=True)
+        except OSError:  # still usable, it just cannot remember
+            self.folder = None
+            return
         for name in ("settings", "plan"):
             try:
                 d = json.loads((self.folder / f"{name}.json").read_text(encoding="utf-8"))
@@ -712,7 +790,7 @@ class Planner(QObject):
                     self.s = state.clean(d)
                 else:
                     self._dark = d.get("dark") is True
-            except (OSError, ValueError, AttributeError):
+            except (OSError, ValueError, TypeError, AttributeError, RecursionError):
                 pass  # first start, or a damaged file: use the defaults
 
     @Slot(QUrl)
@@ -720,6 +798,9 @@ class Planner(QObject):
         path = Path(url.toLocalFile())
         if path.suffix != ".cleansum":
             path = path.with_name(path.name + ".cleansum")
+            if path.exists():  # the dialog only asked about the name without the ending
+                self.message.emit(f"Not saved: {path.name} already exists. Pick that file itself to replace it.")
+                return
         try:
             self._write(path, json.dumps({"app": APP, "version": __version__, **self.s}, indent=1))
             self.message.emit(f"Saved {path.name}")
@@ -733,9 +814,10 @@ class Planner(QObject):
     def open(self, path):
         try:
             self.s = state.clean(json.loads(Path(path).read_text(encoding="utf-8")))
-        except (OSError, ValueError) as e:
+        except (OSError, ValueError, TypeError, RecursionError) as e:
             self.message.emit(f"Could not open {Path(path).name}: {getattr(e, 'strerror', None) or 'it is not a CleanSum plan'}")
             return
+        self._drag = self._held_top = None
         self.message.emit(f"Opened {Path(path).name}")
         self.commit()
 

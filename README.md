@@ -4,10 +4,11 @@ Mic coverage, phase and feedback planner for live sound, by **Master Pro Sounds 
 
 - **Choir mics:** see where mics cancel each other as moving waves, drawn to scale on a 1 m grid. Compare 12 mics with one
   per section, place mics on stands or hanging, set their height, shade the gain, and listen to the result.
+  Switch to a quartet, trio, duet or solo, and drag singers to where they really stand.
 - **Wireless and wedges:** see why many open mics make a tuned wedge feed back, and which mics use up the margin.
 - **Why it cancels:** two mics, one voice, and the arithmetic.
-- **Microphone list:** 218 models from 23 brands with published figures and a link to each source. 199 were checked against
-  the maker's own page or manual; the rest are marked in the app.
+- **Microphone list:** 218 models from 23 brands with published figures and a link to each source, checked against
+  the makers' own pages, manuals and spec sheets.
 
 It is free, needs no licence key, and works without internet.
 
@@ -59,8 +60,8 @@ Packages work on systems whose glibc is as new as the build machine's. Built on 
 24.04, Debian 13, Fedora 40, or newer. Build on an older system to support older ones.
 
 ```
-sudo apt install ./installer-output/cleansum_0.1.1_amd64.deb
-sudo dnf install ./installer-output/cleansum-0.1.1-1.x86_64.rpm
+sudo apt install ./installer-output/cleansum_0.1.2_amd64.deb
+sudo dnf install ./installer-output/cleansum-0.1.2-1.x86_64.rpm
 ```
 
 ### macOS

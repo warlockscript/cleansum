@@ -40,7 +40,7 @@ def crowd(pose, on):
 
 
 def default():
-    c = {"across": 3, "rows": 3, "spacing": 0.65, "gap": 0.4, "depth": 0.8, "rise": 0.25}
+    c = {"across": 3, "rows": 3, "spacing": 0.65, "gap": 0.4, "depth": 0.8, "rise": 0.25, "group": "choir", "moved": {}}
     return {
         "c": c, "room": {"floor": 0.3, "wall": 0.0}, "area": {"w": 12.0, "d": 6.0}, "mics": N.spread(c, 12), "sel": 5, "singer": 4,
         "u": {"mode": "wave", "view": "top", "f": 500, "solo": False, "shade": 0.0},
@@ -50,23 +50,43 @@ def default():
     }
 
 
+def _key(v):
+    """A loaded value that is safe to look up: lists and objects never match."""
+    return v if isinstance(v, str) else None
+
+
 def _numbers(kind, src, dst):
     for k, (lo, hi) in LIMITS[kind].items():
         v = src.get(k, dst.get(k))
-        if isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v):
+        if isinstance(v, bool) or not isinstance(v, (int, float)) or v != v:
             raise ValueError(f"{kind}.{k} is not a number")
-        v = min(hi, max(lo, v))
+        v = min(hi, max(lo, v))  # also brings infinity into range
         dst[k] = int(v) if (kind, k) in WHOLE else v
 
 
 def _choice(src, key, allowed, fallback):
-    return src.get(key) if src.get(key) in allowed else fallback
+    v = _key(src.get(key))
+    return v if v in allowed else fallback
 
 
 def _items(value, most):
     if not isinstance(value, list) or not all(isinstance(v, dict) for v in value):
         raise ValueError("a list of mics or wedges is damaged")
     return value[:most]
+
+
+def _moved(value, singers):
+    """Where singers stand off the grid: {number: [x, y]} in metres."""
+    if not isinstance(value, dict):
+        raise ValueError("the singers' places are damaged")
+    out = {}
+    for i in map(str, range(singers)):
+        if i in value:
+            v = value[i]
+            if not isinstance(v, list) or len(v) != 2 or any(isinstance(q, bool) or not isinstance(q, (int, float)) or q != q for q in v):
+                raise ValueError("a singer's place is damaged")
+            out[i] = [min(30, max(-30, q)) for q in v]
+    return out
 
 
 def clean(d):
@@ -79,6 +99,8 @@ def clean(d):
         if not isinstance(part, dict):
             raise ValueError(f"{k} is damaged")
         _numbers(k, part, s[k])
+    s["c"]["group"] = _choice(d.get("c", {}), "group", N.GROUPS, "choir")
+    s["c"]["moved"] = _moved(d.get("c", {}).get("moved", {}), len(N.choir(s["c"])))
     s["u"]["mode"] = _choice(d.get("u", {}), "mode", MODES, "wave")
     s["u"]["view"] = _choice(d.get("u", {}), "view", ("top", "side"), "top")
     s["u"]["solo"] = d.get("u", {}).get("solo") is True
@@ -90,7 +112,7 @@ def clean(d):
                   pattern=_choice(m, "pattern", N.PATTERNS, "cardioid"), pol=-1 if m.get("pol") == -1 else 1, on=m.get("on") is not False)
         _numbers("mic", m, o)
         o["mount"] = _choice(m, "mount", N.MOUNTS, "stand")
-        o["z"] = min(o["z"], N.MOUNTS[o["mount"]][2])
+        o["z"] = min(o["z"], N.highest(o))
         s["mics"].append(o)
     s["perfs"] = []
     for p in _items(d["perfs"], 64):
@@ -106,8 +128,8 @@ def clean(d):
         s["wedges"].append(o)
     whole = lambda v, n: v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < n else 0  # noqa: E731
     s["sel"] = whole(d.get("sel"), len(s["mics"]))
-    s["singer"] = whole(d.get("singer"), 4 * s["c"]["across"] * s["c"]["rows"])
+    s["singer"] = whole(d.get("singer"), len(N.choir(s["c"])))
     ws = str(d.get("ws", "p0"))
-    ok = ws[:1] in "pw" and ws[1:].isdigit() and int(ws[1:]) < len(s["perfs" if ws[0] == "p" else "wedges"]) if ws else False
+    ok = ws[:1] in "pw" and ws[1:].isdecimal() and len(ws) < 5 and int(ws[1:]) < len(s["perfs" if ws[0] == "p" else "wedges"]) if ws else False
     s["ws"] = ws if ok else "p0"
     return copy.deepcopy(s)

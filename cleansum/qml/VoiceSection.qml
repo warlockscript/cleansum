@@ -11,7 +11,7 @@ Section {
         Layout.fillWidth: true
         spacing: 8
         Btn { text: qsTr("Play this layout"); strong: true; onClicked: Planner.play(false) }
-        Btn { text: qsTr("Play one mic per section"); onClicked: Planner.play(true) }
+        Btn { text: Planner.r.small ? qsTr("Play one mic per singer") : qsTr("Play one mic per section"); onClicked: Planner.play(true) }
         Check { path: "u.solo"; text: qsTr("Only the selected singer") }
     }
     Note { text: qsTr("Synthesised voices, matched in loudness. Use headphones."); Layout.fillWidth: true }

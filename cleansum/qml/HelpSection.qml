@@ -5,7 +5,7 @@ import CleanSum
 Section {
     id: root
     title: qsTr("Does another mic help?")
-    intro: qsTr("Your choir, with 1 to 12 mics spread evenly across the front, 1 m out and 2.2 m high.")
+    intro: qsTr("The same singers, with 1 to 12 mics spread evenly across the front, 1 m out and 2.2 m high.")
 
     GridLayout {
         Layout.fillWidth: true

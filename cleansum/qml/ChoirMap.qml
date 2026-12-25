@@ -16,7 +16,7 @@ ColumnLayout {
             width: Math.min(frame.width, 560 / frame.shape)
             height: width * frame.shape
             kind: "choir"
-            label: qsTr("Choir and mic map. Arrow keys move the selected mic.")
+            label: qsTr("Singer and mic map. Arrow keys move the mic or singer you picked last.")
         }
     }
     Flow {
@@ -41,6 +41,12 @@ ColumnLayout {
         }
         Btn { text: Planner.r.side ? qsTr("View from above") : qsTr("View from the side"); onClicked: Planner.act("side") }
         Btn { text: Planner.playing ? qsTr("Pause waves") : qsTr("Play waves"); onClicked: Planner.togglePlaying() }
+    }
+    RowLayout {
+        Layout.fillWidth: true
+        spacing: 12
+        Note { text: qsTr("Drag any mic or singer to where they really stand."); Layout.fillWidth: true }
+        Btn { visible: Planner.r.moved === true; text: qsTr("Line singers up again"); onClicked: Planner.act("lineup") }
     }
     Note { text: Planner.r.note ?? ""; Layout.fillWidth: true }
     GridLayout {

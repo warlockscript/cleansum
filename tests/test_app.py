@@ -84,6 +84,16 @@ class App(unittest.TestCase):
         self.p.undo()
         self.assertEqual(self.p.s["mics"][2]["y"], m["y"])
 
+    def test_dragging_a_singer_with_the_mouse(self):
+        self.p.put("c.group", "trio")
+        QTest.qWait(80)
+        k = self.map("choir").width() / self.p.extent()[0]
+        a = self.p.singers[1]["p"]
+        x, y = self.p.to_map(a)
+        self.drag("choir", (x * k, y * k), (round(k / 4), -round(k)))
+        self.assertAlmostEqual(self.p.singers[1]["p"][1], a[1] + 1, delta=0.05)
+        self.p.put("c.group", "choir")
+
     def test_side_view_drag_changes_height(self):
         self.p.act("p4")
         self.p.act("hang")

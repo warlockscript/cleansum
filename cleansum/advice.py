@@ -52,22 +52,28 @@ def gains(mics):
     return out
 
 
-def choir(s, singers, room, res, sweep):
-    c, four, n = s["c"], sweep[3], res["open"]
+def choir(s, singers, res, four):
+    """four is the same choir with one mic per section, or per singer in a small group."""
+    base, n = four["open"], res["open"]
+    each = "singer" if N.small(s["c"]) else "section"
     even, cost, total = four["spread"] - res["spread"], res["nom"] - four["nom"], len(singers)
     if not n:
         head = "No mics are open"
-    elif n > 4 and cost > 0:
-        gain = f"gain {f1(even)} dB of evenness" if even > 0.05 else "gain no evenness"
-        head = f"{plural(n - 4, 'extra mic')} cost {f1(cost)} dB before feedback and {gain}"
+    elif n > base and cost > 0:
+        one = "s" if n - base == 1 else ""
+        head = f"{plural(n - base, 'extra mic')} cost{one} {f1(cost)} dB before feedback"
+        if len(singers) > 1:
+            head += f" and gain{one} {f1(even) + ' dB of' if even > 0.05 else 'no'} evenness"
     else:
-        head = f"{plural(n, 'mic')}: {total - res['bad']} of {total} voices stay clean"
-    figs = [fig(n, "open mics for 4 sections"), fig(res["bad"], f"voices coloured or hollow, of {total}"),
+        head = f"{plural(n, 'mic')}: {total - res['bad']} of {plural(total, 'voice')} stay{'s' if total == 1 else ''} clean"
+    figs = [fig(n, f"open mics for {plural(base, each)}"), fig(res["bad"], f"voices coloured or hollow, of {total}"),
             fig(f1(res["spread"]) + " dB" if n else "n/a", "between loudest and quietest singer"),
             fig(f1(res["nom"]) + " dB" if n else "n/a", "feedback margin lost, compared with one mic")]
     return {"head": head, "figs": figs, "issues": choir_checks(s, singers, res, cost),
-            "sub": "Compared with one mic per section for soprano, alto, tenor and bass. "
-                   f"{res['bad']} of {total} voices are coloured here, against {four['bad']} with four."}
+            "sub": "One voice needs one mic. Any other open mic hears it later, which colours it, and costs level before feedback." if total == 1 else
+                   ("Compared with one close mic per singer, 30 cm from the mouth. " if each == "singer" else
+                    "Compared with one mic per section for soprano, alto, tenor and bass. ")
+                   + f"{res['bad']} of {total} voices are coloured here, against {four['bad']} with {base}."}
 
 
 def nearest(m, singers):
@@ -75,12 +81,14 @@ def nearest(m, singers):
 
 
 def choir_checks(s, singers, res, cost):
-    out, c = [], s["c"]
+    out, base = [], len(N.parts(s["c"]))
+    each = "singer" if N.small(s["c"]) else "section"
     pts = [{"m": m, "i": i + 1, "d": nearest(m, singers)} for i, m in enumerate(s["mics"]) if m["on"]]
     n = len(pts)
-    if n > 4:
-        out.append(issue("Fix", f"{n} mics for four sections", "Each doubling of open mics costs 3 dB before feedback. "
-                         f"Going back to one per section returns {f1(cost)} dB.", "p4", "Use one per section"))
+    if n > base:
+        out.append(issue("Fix", f"{n} mics for {plural(base, each)}", "Each doubling of open mics costs 3 dB before feedback. "
+                         + (f"Going back to one per {each} returns {f1(cost)} dB." if cost > 0 else "Turning them down hides that cost, but the overlap stays."),
+                         "each", f"Use one per {each}"))
     close = []
     for p in pts:
         gap, q = min(((math.dist(N.pos(p["m"]), N.pos(q["m"])), q["i"]) for q in pts if q is not p), default=(None, 0))
@@ -90,34 +98,41 @@ def choir_checks(s, singers, res, cost):
                 close.append((gap / need, gap, need, p["i"], q))
     if close:
         _, gap, need, i, j = min(close)
-        wide = "" if n > 4 else " A wide choir rarely meets 3:1 in full. Moving the mics closer helps, but the back row gets quieter."
-        out.append(issue("Fix" if n > 4 else "Watch", f"{len(close)} of {n} mics break the 3:1 rule",
+        wide = "" if n > base else " Stand farther apart, or bring each mic closer to its singer." if each == "singer" else " A wide choir rarely meets 3:1 in full. Moving the mics closer helps, but the back row gets quieter."
+        out.append(issue("Fix" if n > base else "Watch", f"{len(close)} of {n} mics break the 3:1 rule",
                          f"Worst: mics {i} and {j} are {gap:.1f} m apart. At this distance from the singers they need {need:.1f} m.{wide}"))
     most = -1 if sum(p["m"]["pol"] for p in pts) < 0 else 1
     flipped = [str(p["i"]) for p in pts if p["m"]["pol"] != most]
     if flipped:
         out.append(issue("Fix", f"Polarity is flipped on mic {', '.join(flipped)}", "Once travel time is removed, it is still about 180° "
                          "from the others, so voices shared with a neighbour lose their low end.", "unflip", "Flip back"))
-    near = next((p for p in pts if p["d"] < 0.3 and p["m"]["pattern"] != "omni"), None)
+    near = next((p for p in pts if p["d"] < N.CLOSE - 0.01 and p["m"]["pattern"] != "omni"), None)
     if near:
         out.append(issue("Watch", f"Mic {near['i']} is {round(near['d'] * 100)} cm from a singer", "Proximity effect lifts 100 Hz by about "
                          f"{f1(N.proximity(near['m']['pattern'], near['d']))} dB. Back off, or use a low cut."))
     if n:
-        sec = [float(np.mean([v for v, q in zip(res["lev"], singers) if q["s"] == i])) for i in range(4)]
+        sec = [float(np.mean([v for v, q in zip(res["lev"], singers) if q["s"] == i])) for i in range(base)]
+        names = [q[1] for q in N.parts(s["c"])]
         hi, lo = sec.index(max(sec)), sec.index(min(sec))
         if sec[hi] - sec[lo] > 3:
-            out.append(issue("Watch", f"{N.PARTS[lo][1]} is {f1(sec[hi] - sec[lo])} dB under {N.PARTS[hi][1].lower()}",
-                             "The sections are picked up unevenly before anyone touches a fader.", "balance", "Auto-balance"))
+            out.append(issue("Watch", f"{names[lo]} is {f1(sec[hi] - sec[lo])} dB under {names[hi].lower()}",
+                             f"The {each}s are picked up unevenly before anyone touches a fader.", "balance", "Auto-balance"))
     front = -min(3, s["area"]["d"] / 2)
-    if max(abs(q["p"][0]) for q in singers) > s["area"]["w"] / 2 or (c["rows"] - 1) * c["depth"] > s["area"]["d"] + front:
-        out.append(issue("Watch", "The choir is bigger than the area",
-                         f"It needs about {N.width(c):.1f} m of width. Enlarge the area or tighten the spacing."))
+    side = max(abs(q["p"][0]) for q in singers)
+    if side > s["area"]["w"] / 2 or max(q["p"][1] for q in singers) > s["area"]["d"] + front or min(q["p"][1] for q in singers) < front:
+        out.append(issue("Watch", "Some singers stand outside the area",
+                         f"They need about {2 * side + s['c']['spacing']:.1f} m of width. Enlarge the area or tighten the spacing."))
+    lost = [str(p["i"]) for p in pts if abs(p["m"]["x"]) > s["area"]["w"] / 2 or not front <= p["m"]["y"] <= s["area"]["d"] + front]
+    if lost:
+        out.append(issue("Watch", f"Outside the map: mic {', '.join(lost)}", "Still open and still counted. Enlarge the area to see and move them."))
     return out or [issue("Good", "Nothing to flag", "Spacing, polarity, distance and balance are all within limits.")]
 
 
 def voice(s, singers, res):
     q = singers[s["singer"]]
-    who = f"{N.PARTS[q['s']][1]}, row {q['row'] + 1}, number {q['i'] % s['c']['across'] + 1}"
+    who = N.parts(s["c"])[q["s"]][1]
+    if not N.small(s["c"]):
+        who += f", row {q['row'] + 1}, number {q['i'] % s['c']['across'] + 1}"
     r = float(res["rip"][s["singer"]])
     out = f"{who}: {N.grade(r)}, {f1(r)} dB of ripple. "
     rank = sorted(((float(N.level(q["p"], [m], {})[0]), i) for i, m in enumerate(s["mics"]) if m["on"]), reverse=True)
@@ -127,7 +142,7 @@ def voice(s, singers, res):
         out += f"Loudest in mic {i + 1}; mic {j + 1} hears it {f1(abs(p['dl']))} dB lower and {p['dt'] * 1000:.2f} ms apart"
         both = abs(p["dl"]) < 10 and 1e-4 <= p["dt"] <= 0.02
         out += f", so those two notch at {', '.join(hz(v) for v in p['notches'])}." if both else "."
-    return out + " Click another singer on the map to change this."
+    return out + (" Click another singer on the map to change this." if len(singers) > 1 else "")
 
 
 def capsule(m, distance):
@@ -222,7 +237,7 @@ def wire_checks(o, ps, wedges, r, run, ring):
     if not o["automix"] and len(ps) > 2:
         out.append(issue("Try", "Use an automixer", f"Sharing gain across {len(ps)} mics returns {back(ps, automix=True)} dB, "
                          "but idle mics must not be the loudest.", "auto", "Turn on"))
-    if o["reach"] > 5:
+    if o["reach"] > 5 and any(p["type"] in ("wired", "wireless") for p in ps):
         out.append(issue("Fix", f"Handhelds are {o['reach']:g} cm from the mouth", f"Back at 5 cm you need less gain, which returns {back(ps, reach=5)} dB."))
     if len(ps) > 1:
         out.append(issue("Try", "Feed each wedge only the voices it needs", f"With one mix in {plural(len(wedges), 'wedge')}, every open mic can ring "
