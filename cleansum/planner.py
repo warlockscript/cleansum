@@ -18,6 +18,7 @@ LIGHT = {"bg": "#ffffff", "ink": "#1f1126", "mute": "#665a6d", "line": "#e3dce6"
          "stage": "#f6f1f8", "panel": "#ece2f1", "grid": "#d9cbe0", "wave": "#1f6fc4", "hotfill": "#ff5a4a", "onhot": "#1f0a08", "coloured": "#ffb3a9"}
 DARK = {"bg": "#170c1c", "ink": "#f3ebf6", "mute": "#b3a4ba", "line": "#3b2a43", "soft": "#231429", "hot": "#ff6f60", "plum": "#c9a2e0",
         "stage": "#24102c", "panel": "#2e1738", "grid": "#46304f", "wave": "#7fc0ff", "hotfill": "#ff5a4a", "onhot": "#1f0a08", "coloured": "#ffb3a9"}
+WORN = ("lav", "headset")
 PAGES = ("choir", "wireless", "why")
 
 
@@ -194,6 +195,7 @@ class Planner(QObject):
         v = {f"{k}.{q}": x for k in ("c", "room", "area", "warea", "u", "w", "y") for q, x in s[k].items()}
         v.update({f"mic.{q}": x for q, x in (m or {}).items()})
         v.update({f"perf.{q}": x for q, x in (p or {}).items()})
+        v.update({"count.mics": len(s["mics"]), "count.perfs": len(s["perfs"])})
         v["u.lf"] = math.log(s["u"]["f"] / 100) / math.log(80)
         v["mic.flip"] = bool(m and m["pol"] < 0)
         self._v = v
@@ -337,6 +339,10 @@ class Planner(QObject):
         """Set one value. live means a drag is still going, so no undo step yet."""
         kind, key = path.split(".")
         s = self.s
+        if kind == "count":
+            self._count(key, int(clamp(round(float(value)), 1, 64)))
+            self._finish(live)
+            return
         o = {"mic": self.mic(), "perf": self.performer()}.get(kind, s.get(kind))
         if o is None:
             return
@@ -362,16 +368,52 @@ class Planner(QObject):
                 self._shade(v)
         else:
             o[key] = value
+        self._finish(live)
+
+    def _finish(self, live):
         self._live = live
         self.soon.start()
         if not live:
             self.commit()
 
+    def _count(self, key, n):
+        """Set how many mics there are, always starting from the last committed plan.
+
+        So dragging the slider down and back up in one go loses nothing.
+        """
+        s, was = self.s, json.loads(self.last)
+        if n == len(was[key]):
+            s.update({k: was[k] for k in (key, "sel", "ws")})
+            return
+        items = was[key][:n]
+        if key == "mics":
+            pick = was["mics"][was["sel"]] if was["mics"] else N.spread(s["c"], 1)[0]
+            if pick["type"] in WORN:  # a worn mic belongs to one singer, so do not copy it
+                pick = N.spread(s["c"], 1)[0]
+            items += [{**pick, "on": True} for _ in range(n - len(items))]
+            free = [m for m in items if m["type"] not in WORN]
+            for m, even in zip(free, N.spread(s["c"], len(free)) if free else []):
+                m.update(x=even["x"], y=pick["y"], z=min(pick["z"], N.MOUNTS[m["mount"]][2]), tilt=pick["tilt"], az=0)
+            s.update(mics=items, sel=min(was["sel"], n - 1))
+            if s["u"]["shade"]:
+                self._shade(s["u"]["shade"])
+            return
+        pick = was["perfs"][int(was["ws"][1:])] if was["perfs"] and was["ws"][0] == "p" else state.perf()
+        wide, deep = s["warea"]["w"], s["warea"]["d"]
+        for gap in (1.0, 0.5):  # free places, front rows first, tighter only when the stage is full
+            for y in np.arange(1.5, deep - 1, 1.5 * gap):
+                for x in sorted(np.arange(-wide / 2 + 0.5, wide / 2, gap), key=abs):
+                    if len(items) < n and all(math.hypot(q["x"] - x, q["y"] - y) > 0.9 * gap for q in items):
+                        items.append({**pick, "x": r2(float(x)), "y": r2(float(y)), "on": True})
+        while len(items) < n:
+            items.append({**pick, "x": 0.0, "y": 1.5, "on": True})
+        s.update(perfs=items, ws=was["ws"] if was["ws"][0] == "w" or int(was["ws"][1:]) < n else "p0")
+
     def _set_type(self, m, kind):
         m.update(type=kind, pattern=N.TYPES[kind]["a"], model="")
         if kind == "choir":
             N.mount(m, "hang", self.s["c"])
-        if kind in ("lav", "headset"):  # worn by the nearest singer
+        if kind in WORN:  # worn by the nearest singer
             x, y, z = min((q["p"] for q in N.choir(self.s["c"])), key=lambda p: math.dist(p, N.pos(m)))
             m.update({"x": r2(x), "y": r2(y - 0.1), "z": r2(z - 0.17), "tilt": -80} if kind == "lav"
                      else {"x": r2(x + 0.03), "y": r2(y - 0.04), "z": r2(z), "tilt": 0}, mount="stand")

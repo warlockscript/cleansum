@@ -9,13 +9,13 @@
    "patterns": [
     "cardioid"
    ],
-   "lo": null,
-   "hi": null,
+   "lo": 20.0,
+   "hi": 20000.0,
    "sens": 5.6,
    "spl": 150.0,
    "note": "Condenser",
-   "source": "https://uk.akg.com/condenser-microphones/C636group.html",
-   "checked": false
+   "source": "https://www.markertek.com/Attachments/Manuals/AKG/3439X00020-Manual.pdf",
+   "checked": true
   },
   {
    "id": "akg-d5-c",
@@ -25,13 +25,13 @@
    "patterns": [
     "cardioid"
    ],
-   "lo": null,
-   "hi": null,
+   "lo": 20.0,
+   "hi": 17000.0,
    "sens": 2.6,
-   "spl": null,
-   "note": "Dynamic",
+   "spl": 160.0,
+   "note": "Dynamic; maximum level is calculated",
    "source": "https://www.akg.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwea6528ef/pdfs/AKG_D5C_D5CS_Cutsheet.pdf",
-   "checked": false
+   "checked": true
   },
   {
    "id": "akg-c520",
@@ -44,10 +44,10 @@
    "lo": 60.0,
    "hi": 20000.0,
    "sens": 5.0,
-   "spl": null,
-   "note": "Condenser",
-   "source": "https://www.akg.com/C520.html",
-   "checked": false
+   "spl": 126.0,
+   "note": "Condenser; AKG's older manual gives 7 mV/Pa",
+   "source": "https://support.harmanaudio.com/dk/da/microphones/microphones-speech-spoken-word-microphones/C520.html",
+   "checked": true
   },
   {
    "id": "akg-c451-b",
@@ -57,13 +57,13 @@
    "patterns": [
     "cardioid"
    ],
-   "lo": null,
-   "hi": null,
+   "lo": 20.0,
+   "hi": 20000.0,
    "sens": 9.0,
-   "spl": 155.0,
-   "note": "Condenser",
-   "source": "https://global.akg.com/C451B.html",
-   "checked": false
+   "spl": 135.0,
+   "note": "Condenser; maximum level is without the pad",
+   "source": "https://support.harmanaudio.com/on/demandware.static/-/Sites-masterCatalog_Harman/default/dwe224a7c7/pdfs/AKG_C451B_Manual.pdf",
+   "checked": true
   },
   {
    "id": "akg-c414-xls",
@@ -82,8 +82,8 @@
    "sens": 23.0,
    "spl": 140.0,
    "note": "Condenser, switchable; maximum level is without the pad",
-   "source": "https://www.akg.com/C414XLS.html",
-   "checked": false
+   "source": "https://support.harmanaudio.com/au/en/microphones/microphones-condenser-microphones/C414XLS.html",
+   "checked": true
   },
   {
    "id": "audio-technica-ae6100",
@@ -449,11 +449,11 @@
    ],
    "lo": 50.0,
    "hi": 18000.0,
-   "sens": null,
-   "spl": null,
+   "sens": 1.6,
+   "spl": 144.0,
    "note": "Dynamic",
-   "source": "https://audixusa.com/products/om3",
-   "checked": false
+   "source": "https://audixusa.com/cdn/shop/files/OM3_v3_0516.pdf",
+   "checked": true
   },
   {
    "id": "audix-om5",
@@ -463,13 +463,13 @@
    "patterns": [
     "hyper"
    ],
-   "lo": null,
-   "hi": null,
-   "sens": null,
+   "lo": 48.0,
+   "hi": 19000.0,
+   "sens": 2.0,
    "spl": 144.0,
    "note": "Dynamic",
-   "source": "https://audixusa.com/products/om5",
-   "checked": false
+   "source": "https://audixusa.com/cdn/shop/files/OM5_V3_0516.pdf",
+   "checked": true
   },
   {
    "id": "audix-om7",
@@ -479,13 +479,13 @@
    "patterns": [
     "hyper"
    ],
-   "lo": null,
-   "hi": null,
-   "sens": null,
-   "spl": null,
+   "lo": 48.0,
+   "hi": 19000.0,
+   "sens": 0.8,
+   "spl": 144.0,
    "note": "Dynamic, low output",
-   "source": "https://audixusa.com/products/om7",
-   "checked": false
+   "source": "https://audixusa.com/cdn/shop/files/OM7_v3_0516.pdf",
+   "checked": true
   },
   {
    "id": "audix-m1280b",
@@ -498,13 +498,13 @@
     "super",
     "omni"
    ],
-   "lo": 41.0,
+   "lo": 40.0,
    "hi": 20000.0,
-   "sens": 11.0,
+   "sens": 10.0,
    "spl": 147.0,
-   "note": "Hanging condenser, swappable capsules",
-   "source": "https://audixusa.com/products/m1280b",
-   "checked": false
+   "note": "Hanging condenser, swappable capsules; omni 12 and supercardioid 18 mV/Pa",
+   "source": "https://audixusa.com/cdn/shop/files/M1280B_v3.3_0919.pdf",
+   "checked": true
   },
   {
    "id": "austrian-audio-od505",
@@ -1051,7 +1051,7 @@
    "spl": 140.0,
    "note": "Condenser",
    "source": "https://earthworksaudio.com/wp-content/uploads/2023/03/SR117-Quickstart-Guide-1.pdf",
-   "checked": false
+   "checked": true
   },
   {
    "id": "electro-voice-nd76",
@@ -1064,10 +1064,10 @@
    "lo": 70.0,
    "hi": 17000.0,
    "sens": 2.4,
-   "spl": null,
+   "spl": 140.0,
    "note": "Dynamic; range is at a distance",
    "source": "https://products.electrovoice.com/binary/ND76_F01U319492.pdf",
-   "checked": false
+   "checked": true
   },
   {
    "id": "electro-voice-nd86",
@@ -1079,11 +1079,11 @@
    ],
    "lo": 70.0,
    "hi": 17000.0,
-   "sens": 5.6,
-   "spl": null,
+   "sens": 2.4,
+   "spl": 140.0,
    "note": "Dynamic; range is at a distance",
-   "source": "https://www.electrovoice.com/product/nd86",
-   "checked": false
+   "source": "https://products.electrovoice.com/download/974157",
+   "checked": true
   },
   {
    "id": "electro-voice-nd96",
@@ -1095,11 +1095,11 @@
    ],
    "lo": 140.0,
    "hi": 15000.0,
-   "sens": null,
-   "spl": null,
+   "sens": 3.3,
+   "spl": 140.0,
    "note": "Dynamic; range is at a distance",
-   "source": "https://www.electrovoice.com/product/nd96",
-   "checked": false
+   "source": "https://products.electrovoice.com/download/974158",
+   "checked": true
   },
   {
    "id": "electro-voice-re20",
@@ -1114,8 +1114,8 @@
    "sens": 1.5,
    "spl": null,
    "note": "Dynamic",
-   "source": "https://www.electrovoice.com/product/re20",
-   "checked": false
+   "source": "https://products.electrovoice.com/download/970110",
+   "checked": true
   },
   {
    "id": "heil-sound-pr-35",
@@ -3451,13 +3451,13 @@
    "patterns": [
     "omni"
    ],
-   "lo": null,
-   "hi": null,
+   "lo": 40.0,
+   "hi": 20000.0,
    "sens": 2.51,
    "spl": 120.0,
    "note": "Condenser",
-   "source": "https://pro.sony/en_SG/products/lavalier-and-headset-microphones/ecm-77b",
-   "checked": false
+   "source": "https://pro.sony/qf_CA/products/uwp-d-accessories/ecm-77b",
+   "checked": true
   },
   {
    "id": "sony-ecm-88b",
@@ -3467,13 +3467,13 @@
    "patterns": [
     "omni"
    ],
-   "lo": null,
-   "hi": null,
+   "lo": 20.0,
+   "hi": 20000.0,
    "sens": 2.51,
    "spl": 125.0,
    "note": "Condenser",
-   "source": "https://pro.sony/en_PK/products/lavalier-and-headset-microphones/ecm-88b",
-   "checked": false
+   "source": "https://pro.sony/en_AU/products/lavalier-and-headset-microphones/ecm-88b",
+   "checked": true
   },
   {
    "id": "telefunken-m80",
@@ -3488,8 +3488,8 @@
    "sens": 1.54,
    "spl": 135.0,
    "note": "Dynamic",
-   "source": "https://www.telefunken-elektroakustik.com/product/m80-standard/",
-   "checked": false
+   "source": "https://www.telefunken-elektroakustik.com/products/m80",
+   "checked": true
   },
   {
    "id": "telefunken-m81",
@@ -3505,7 +3505,7 @@
    "spl": 135.0,
    "note": "Dynamic",
    "source": "https://www.telefunken-elektroakustik.com/products/m81",
-   "checked": false
+   "checked": true
   },
   {
    "id": "telefunken-m81-wh-head",
@@ -3520,8 +3520,8 @@
    "sens": 1.54,
    "spl": 135.0,
    "note": "Dynamic, for Shure transmitters",
-   "source": "https://www.telefunken-elektroakustik.com/product/m81-wh/",
-   "checked": false
+   "source": "https://www.telefunken-elektroakustik.com/products/m81-wh-wireless-capsule",
+   "checked": true
   }
  ]
 }

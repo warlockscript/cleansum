@@ -230,6 +230,41 @@ class App(unittest.TestCase):
         print("ms per drag step:", [round(v * 1000) for v in worst])
         self.assertLess(max(worst), 0.35)
 
+    def test_number_of_mics(self):
+        s = lambda: self.p.s  # noqa: E731
+        self.p.useMic("shure-sm58")
+        chosen = s()["sel"]
+        self.p.put("count.mics", 5, True)
+        self.p.put("count.mics", 12, True)  # back up in the same drag: nothing is lost
+        self.assertEqual(s()["mics"][chosen]["model"], "shure-sm58")
+        self.p.put("count.mics", 7)
+        xs = [m["x"] for m in s()["mics"]]
+        self.assertEqual(len(xs), 7)
+        self.assertEqual(xs, sorted(xs))
+        self.assertAlmostEqual(xs[0], -xs[-1])
+        self.p.undo()
+        self.assertEqual(len(s()["mics"]), 12)
+        self.p.put("count.mics", 900)
+        self.assertEqual(len(s()["mics"]), 64)
+        self.p.put("count.mics", 0)
+        self.assertEqual(len(s()["mics"]), 1)
+        self.p.act("del")
+        self.p.put("count.mics", 3)
+        self.assertEqual(len(s()["mics"]), 3)
+
+    def test_number_of_wireless_mics(self):
+        self.p.setPage("wireless")
+        self.p.act("w4")
+        first = [dict(q) for q in self.p.s["perfs"][:4]]
+        for n in (30, 64, 4):
+            self.p.put("count.perfs", n)
+            ps = self.p.s["perfs"]
+            self.assertEqual(len(ps), n)
+            self.assertEqual(ps[:4], first)
+            self.assertEqual(len({(q["x"], q["y"]) for q in ps}), n)  # nobody on top of anybody
+        QTest.qWait(80)
+        self.assertEqual(self.p.v["count.perfs"], 4)
+
 
 if __name__ == "__main__":
     unittest.main()
