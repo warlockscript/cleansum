@@ -25,6 +25,14 @@ Item {
         }
     }
 
+    Connections {
+        target: root.Window.window
+        ignoreUnknownSignals: true
+        function onExportRequested(to, ending) {
+            root.focus = false; // no focus ring in the picture
+            root.grabToImage(shot => Planner.export(shot.image, to, ending), Qt.size(1480, 1480 * root.height / root.width));
+        }
+    }
     FrameAnimation {
         running: root.visible && Planner.playing && root.Window.visibility !== Window.Minimized
         onTriggered: root.travel += Math.min(0.05, frameTime) * 0.85

@@ -6,6 +6,7 @@ Mic coverage, phase and feedback planner for live sound, by **Master Pro Sounds 
   per section, place mics on stands or hanging, set their height, shade the gain, and listen to the result.
   Switch to a quartet, trio, duet or solo, and drag singers to where they really stand.
 - **Wireless and wedges:** see why many open mics make a tuned wedge feed back, and which mics use up the margin.
+- **Export** a report as PDF or HTML: the map, the checks, and every mic's place and settings.
 - **Why it cancels:** two mics, one voice, and the arithmetic.
 - **Microphone list:** 218 models from 23 brands with published figures and a link to each source, checked against
   the makers' own pages, manuals and spec sheets.
@@ -60,8 +61,8 @@ Packages work on systems whose glibc is as new as the build machine's. Built on 
 24.04, Debian 13, Fedora 40, or newer. Build on an older system to support older ones.
 
 ```
-sudo apt install ./installer-output/cleansum_0.1.2_amd64.deb
-sudo dnf install ./installer-output/cleansum-0.1.2-1.x86_64.rpm
+sudo apt install ./installer-output/cleansum_0.1.3_amd64.deb
+sudo dnf install ./installer-output/cleansum-0.1.3-1.x86_64.rpm
 ```
 
 ### macOS
@@ -83,6 +84,7 @@ Developer ID and notarize the `.dmg`; the script's first lines say how.
 | `cleansum/engine.py` | the acoustics, with no user interface |
 | `cleansum/advice.py` | turns results into the sentences and checks on screen |
 | `cleansum/planner.py` | the plan being edited, undo, files; what QML talks to |
+| `cleansum/export.py` | the PDF and HTML report |
 | `cleansum/plots.py`, `cleansum/shaders` | maps, charts and the moving waves |
 | `cleansum/qml` | the interface |
 | `cleansum/mics.json` | the microphone list |

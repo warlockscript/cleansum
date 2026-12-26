@@ -45,7 +45,7 @@ POSES = {
     "over": "1 m out, above head height",
 }
 PARTS = [("S", "Soprano"), ("A", "Alto"), ("T", "Tenor"), ("B", "Bass")]
-GROUPS = {"choir": ("Choir", 0), "quartet": ("Quartet", 4), "trio": ("Trio", 3), "duet": ("Duet", 2), "solo": ("Solo", 1)}
+GROUPS = {"choir": ("Choir", 0), "quartet": ("Quartet", 4), "trio": ("Trio", 3), "duet": ("Duet", 2), "solo": ("Solo", 1), "none": ("No singers", 0)}
 
 
 def db(p):
@@ -233,6 +233,8 @@ def width(c):
 
 def choir(c):
     """Everyone singing. "moved" holds how far each one stands from the even grid."""
+    if c.get("group") == "none":
+        return []
     c, tags, moved = shape(c), parts(c), c.get("moved", {})
     out, n = [], len(tags) * c["across"]
     w = (n - 1) * c["spacing"] + (len(tags) - 1) * c["gap"]
@@ -305,9 +307,12 @@ def assess(mics, singers, room):
     if not on:
         z = np.zeros(len(pts))
         return {"rip": z, "lev": z, "bad": 0, "spread": 0.0, "nom": 0.0, "open": 0}
+    nom = float(db(sum(10 ** (m["gain"] / 10) for m in on)))
+    if not pts:
+        return {"rip": np.zeros(0), "lev": np.zeros(0), "bad": 0, "spread": 0.0, "nom": nom, "open": len(on)}
     rip, lev = ripple(pts, on, room), level(pts, on, room)
     return {"rip": rip, "lev": lev, "bad": int((rip > CLEAN).sum()), "spread": float(lev.max() - lev.min()),
-            "nom": float(db(sum(10 ** (m["gain"] / 10) for m in on))), "open": len(on)}
+            "nom": nom, "open": len(on)}
 
 
 def pos(m):
@@ -365,7 +370,7 @@ def capsule(pattern):
 def balance(mics, singers, room):
     """Even out the zones: each mic is judged on the singers nearest to it."""
     on = [m for m in mics if m["on"]]
-    if not on:
+    if not on or not singers:
         return
     pts = np.array([s["p"] for s in singers])
     near = np.linalg.norm(pts[:, None] - np.array([pos(m) for m in on]), axis=2).argmin(1)

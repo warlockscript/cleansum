@@ -1,6 +1,6 @@
 """CleanSum: microphone coverage, cancellation and feedback planner."""
 
 __license__ = "GPL-3.0-only"
-__version__ = "0.1.2"
+__version__ = "0.1.3"
 APP = "CleanSum"
 AUTHOR = "Master Pro Sounds and Lights Services"

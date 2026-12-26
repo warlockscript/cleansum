@@ -15,14 +15,27 @@ ApplicationWindow {
     minimumWidth: 720
     minimumHeight: 520
     visible: true
-    title: qsTr("CleanSum")
+    title: Planner.fileName === "" ? "CleanSum" : Planner.fileName + " - CleanSum"
     color: Theme.bg
     onJumpChanged: scroll.contentY = Math.max(0, Math.min(jump, scroll.contentHeight - scroll.height))
 
+    function file(what: string) {
+        if (what === "new")
+            Planner.new();
+        else if (what === "open")
+            openDialog.open();
+        else if (what === "saveAs" || (what === "save" && !Planner.save()))
+            saveDialog.open();
+        else if (what === "export")
+            Planner.page === "why" ? Planner.message(qsTr("Export works on the two pages with a map.")) : exportDialog.open();
+        else if (what === "exit")
+            window.close();
+    }
+    signal exportRequested(url to, string ending)
+
     header: Header {
         onLibraryRequested: library.open()
-        onOpenRequested: openDialog.open()
-        onSaveRequested: saveDialog.open()
+        onFileRequested: what => window.file(what)
         onAboutRequested: about.open()
     }
 
@@ -73,7 +86,20 @@ ApplicationWindow {
         nameFilters: [qsTr("CleanSum plans (*.cleansum)")]
         onAccepted: Planner.saveTo(selectedFile)
     }
-    Shortcut { sequences: [StandardKey.Undo]; onActivated: Planner.undo() }
-    Shortcut { sequences: [StandardKey.Open]; onActivated: openDialog.open() }
-    Shortcut { sequences: [StandardKey.Save]; onActivated: saveDialog.open() }
+    FileDialog {
+        id: exportDialog
+        title: qsTr("Export a report")
+        fileMode: FileDialog.SaveFile
+        nameFilters: [qsTr("PDF (*.pdf)"), qsTr("Web page (*.html)")]
+        onAccepted: window.exportRequested(selectedFile, selectedNameFilter.index === 1 ? ".html" : ".pdf")
+    }
+    // On a Mac, Qt reads Ctrl here as the Command key.
+    Shortcut { sequence: "Ctrl+N"; onActivated: window.file("new") }
+    Shortcut { sequence: "Ctrl+O"; onActivated: window.file("open") }
+    Shortcut { sequence: "Ctrl+S"; onActivated: window.file("save") }
+    Shortcut { sequence: "Ctrl+Shift+S"; onActivated: window.file("saveAs") }
+    Shortcut { sequence: "Ctrl+E"; onActivated: window.file("export") }
+    Shortcut { sequence: "Ctrl+Q"; onActivated: window.file("exit") }
+    Shortcut { sequence: "Ctrl+Z"; onActivated: Planner.undo() }
+    Shortcut { sequences: ["Ctrl+Y", "Ctrl+Shift+Z"]; onActivated: Planner.redo() }
 }

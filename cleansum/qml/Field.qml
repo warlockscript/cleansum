@@ -31,6 +31,7 @@ ColumnLayout {
             selectByMouse: true
             text: (root.value * root.factor).toFixed(root.decimals)
             Accessible.name: root.label
+            onAccepted: focus = false // so that Ctrl+Z undoes the plan, not the typing
             onEditingFinished: {
                 const n = parseFloat(text.replace(",", "."));
                 if (!isNaN(n) && text !== (root.value * root.factor).toFixed(root.decimals))

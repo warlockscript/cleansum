@@ -50,6 +50,14 @@ def default():
     }
 
 
+def empty():
+    """A new plan: a bare stage on both pages."""
+    s = default()
+    s["c"]["group"] = "none"
+    s.update(mics=[], perfs=[], wedges=[], sel=-1, singer=-1, ws="")
+    return s
+
+
 def _key(v):
     """A loaded value that is safe to look up: lists and objects never match."""
     return v if isinstance(v, str) else None
@@ -126,10 +134,12 @@ def clean(d):
         o = {}
         _numbers("wedge", w, o)
         s["wedges"].append(o)
-    whole = lambda v, n: v if isinstance(v, int) and not isinstance(v, bool) and 0 <= v < n else 0  # noqa: E731
-    s["sel"] = whole(d.get("sel"), len(s["mics"]))
-    s["singer"] = whole(d.get("singer"), len(N.choir(s["c"])))
+    # -1 and "" mean that nothing is selected
+    whole = lambda v, n: v if isinstance(v, int) and not isinstance(v, bool) and -1 <= v < n else 0  # noqa: E731
+    s["sel"] = min(whole(d.get("sel"), len(s["mics"])), len(s["mics"]) - 1)
+    many = len(N.choir(s["c"]))
+    s["singer"] = min(whole(d.get("singer"), many), many - 1)
     ws = str(d.get("ws", "p0"))
     ok = ws[:1] in "pw" and ws[1:].isdecimal() and len(ws) < 5 and int(ws[1:]) < len(s["perfs" if ws[0] == "p" else "wedges"]) if ws else False
-    s["ws"] = ws if ok else "p0"
+    s["ws"] = ws if ok or not ws else "p0"
     return copy.deepcopy(s)

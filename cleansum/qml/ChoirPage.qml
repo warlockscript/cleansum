@@ -49,16 +49,17 @@ ColumnLayout {
         ChoirMap { Layout.fillWidth: true; Layout.alignment: Qt.AlignTop }
         MicPanel {
             Layout.preferredWidth: root.wide ? 310 : root.width
+            Layout.minimumWidth: root.wide ? 310 : 0
             Layout.maximumWidth: root.wide ? 310 : 100000
             Layout.alignment: Qt.AlignTop
             onLibraryRequested: root.libraryRequested()
         }
     }
     Figures {}
-    GainSection {}
-    HelpSection {}
+    GainSection { visible: Planner.r.nobody !== true }
+    HelpSection { visible: Planner.r.nobody !== true }
     Section { title: qsTr("Checks on this layout"); Issues {} }
-    VoiceSection {}
+    VoiceSection { visible: Planner.r.nobody !== true }
     CapsuleSection {}
     RoomSection {}
 }

@@ -9,6 +9,7 @@ ColumnLayout {
     spacing: 12
 
     Title { level: 3; text: Planner.r.micTitle ?? ""; font.pixelSize: 19 }
+    Note { visible: !root.has; text: Planner.v["count.mics"] === 0 ? qsTr("Add a mic to start.") : qsTr("Click a mic on the map to select it."); Layout.fillWidth: true }
     Note { visible: root.has; text: Planner.r.micRead ?? ""; Layout.fillWidth: true }
     Btn {
         Layout.fillWidth: true

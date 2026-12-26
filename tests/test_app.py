@@ -94,6 +94,35 @@ class App(unittest.TestCase):
         self.assertAlmostEqual(self.p.singers[1]["p"][1], a[1] + 1, delta=0.05)
         self.p.put("c.group", "choir")
 
+    def test_shortcuts(self):
+        ctrl, shift = Qt.KeyboardModifier.ControlModifier, Qt.KeyboardModifier.ShiftModifier
+
+        def press(key, how=ctrl):
+            QTest.keyClick(self.w, key, how)
+            QTest.qWait(60)
+
+        press(Qt.Key.Key_N)
+        self.assertEqual((self.p.s["mics"], self.p.s["perfs"]), ([], []))
+        press(Qt.Key.Key_Z)
+        self.assertEqual(len(self.p.s["mics"]), 12)
+        press(Qt.Key.Key_Y)
+        self.assertEqual(self.p.s["mics"], [])
+        press(Qt.Key.Key_Z)
+        press(Qt.Key.Key_Z, ctrl | shift)
+        self.assertEqual(self.p.s["mics"], [])
+        press(Qt.Key.Key_Z)
+        path = Path(self.tmp.name) / "keys.cleansum"
+        self.p.saveTo(QUrl.fromLocalFile(str(path)))
+        self.assertEqual(self.w.title(), "keys - CleanSum")
+        self.p.act("p2")
+        press(Qt.Key.Key_S)
+        self.assertEqual(path.read_text(encoding="utf-8").count('"mount"'), 2)
+        for ending in (".html", ".pdf"):
+            out = Path(self.tmp.name) / f"keys{ending}"
+            self.w.exportRequested.emit(QUrl.fromLocalFile(str(out)), ending)
+            QTest.qWait(500)
+            self.assertGreater(out.stat().st_size, 5000)
+
     def test_side_view_drag_changes_height(self):
         self.p.act("p4")
         self.p.act("hang")

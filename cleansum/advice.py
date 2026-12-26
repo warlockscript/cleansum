@@ -54,6 +54,11 @@ def gains(mics):
 
 def choir(s, singers, res, four):
     """four is the same choir with one mic per section, or per singer in a small group."""
+    if not singers:
+        n = res["open"]
+        return {"head": plural(n, "open mic") + ", nobody singing yet" if n else "An empty stage", "figs": [],
+                "sub": "Choose who is singing, then add mics." if not s["mics"] else "Choose who is singing to see how their voices are picked up.",
+                "issues": [issue("Good", "Nothing to check yet", "The checks start once there are singers and mics.")]}
     base, n = four["open"], res["open"]
     each = "singer" if N.small(s["c"]) else "section"
     even, cost, total = four["spread"] - res["spread"], res["nom"] - four["nom"], len(singers)
@@ -129,6 +134,10 @@ def choir_checks(s, singers, res, cost):
 
 
 def voice(s, singers, res):
+    if not singers:
+        return ""
+    if s["singer"] < 0:
+        return "Click a singer on the map to see what the mix does to their voice."
     q = singers[s["singer"]]
     who = N.parts(s["c"])[q["s"]][1]
     if not N.small(s["c"]):
@@ -192,6 +201,8 @@ def wire(s):
     out = {"ladder": ladder(o["margin"]), "ladderNote": f"Coral bars use up more than the {f1(o['margin'])} dB margin set at soundcheck.",
            "sub": "", "figs": [], "issues": [], "share": []}
     if not ps or not wedges:
+        if not s["perfs"] and not wedges:
+            return {**out, "head": "An empty stage", "sub": "Add mics and wedges to see how close they are to feedback."}, None
         return {**out, "head": "No mics are open" if wedges else "No wedges on stage"}, None
 
     def run(q, **x):

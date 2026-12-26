@@ -12,7 +12,7 @@ from pathlib import Path
 os.environ.setdefault("QT_QPA_PLATFORM", "offscreen")
 
 from PySide6.QtCore import QUrl
-from PySide6.QtGui import QGuiApplication
+from PySide6.QtGui import QGuiApplication, QImage
 
 from cleansum import engine as N
 from cleansum import planner as P
@@ -189,6 +189,32 @@ class Audit(unittest.TestCase):
         self.p.refresh()
         self.assertEqual(self.p.singers[0]["p"], b)
 
+    def test_an_empty_click_clears_the_selection_and_deletes_nothing(self):
+        n, mics = len(self.p.past), copy.deepcopy(self.p.s["mics"])
+        self.assertFalse(self.p.press("choir", 5, 5, W))
+        for mode in state.MODES:
+            self.p.s["u"]["mode"] = mode
+            self.p.refresh()
+        self.p.commit()
+        self.assertFalse(self.p.r["hasMic"])
+        self.assertEqual((self.p.s["sel"], self.p.s["singer"], self.p.r["ears"], self.p.s["mics"]), (-1, -1, [], mics))
+        self.assertEqual(state.clean(json.loads(json.dumps(self.p.s))), self.p.s)
+        self.p.nudge("choir", 1, 0)
+        self.p.act("del")
+        self.assertEqual(self.p.s["mics"], mics)
+        self.assertLessEqual(len(self.p.past), n + 1)  # only the change of view above
+        self.p.put("count.mics", 14)
+        self.p.act("add")
+        self.assertEqual((len(self.p.s["mics"]), self.p.s["sel"]), (15, 14))
+        self.p.setPage("wireless")
+        self.assertFalse(self.p.press("wire", 1, 1, W))
+        self.p.refresh()
+        self.assertEqual((self.p.s["ws"], self.p.r["isPerf"], self.p.r["pickTitle"]), ("", False, "Nothing selected"))
+        self.p.put("count.perfs", 22)
+        self.assertEqual(state.clean(json.loads(json.dumps(self.p.s)))["ws"], "")
+        self.p.act("wdel")
+        self.assertEqual(len(self.p.s["perfs"]), 22)
+
     def test_a_shaky_click_does_not_move_a_singer(self):
         x, y = self.at(self.p.singers[20]["p"])
         self.p.press("choir", x, y, W)
@@ -206,6 +232,72 @@ class Audit(unittest.TestCase):
         self.assertEqual(self.p.s["c"]["moved"], {})
         self.p.put("c.rows", 3, True)
         self.assertIn("35", self.p.s["c"]["moved"])
+
+    # ---- new, redo, files ----
+    def test_new_is_empty_and_undo_brings_everything_back(self):
+        was = copy.deepcopy(self.p.s)
+        self.p.new()
+        for page in ("choir", "wireless", "why"):
+            self.p.setPage(page)
+            for mode in state.MODES:
+                self.p.s["u"]["mode"] = mode
+                self.p.refresh()
+        self.p.s["u"]["mode"] = "wave"
+        s = self.p.s
+        self.assertEqual((s["mics"], s["perfs"], s["wedges"], self.p.singers), ([], [], [], []))
+        self.assertEqual(state.clean(json.loads(json.dumps(s))), s)
+        self.p.setPage("choir")
+        for act in ("add", "add", "balance", "hang", "side", "side", "each", "flat"):
+            self.p.act(act)
+            self.p.refresh()
+        self.p.put("mic.type", "lav")
+        self.p.put("c.group", "duet")
+        self.p.refresh()
+        self.assertEqual((len(self.p.singers), len(self.p.s["mics"]), self.p.s["c"]["spacing"]), (2, 2, 1.0))
+        while self.p.past:
+            self.p.undo()
+        self.assertEqual({k: v for k, v in self.p.s.items() if k != "u"}, {k: v for k, v in was.items() if k != "u"})
+
+    def test_redo(self):
+        self.p.act("p4")
+        self.p.act("p2")
+        self.p.undo()
+        self.p.undo()
+        self.p.redo()
+        self.assertEqual(len(self.p.s["mics"]), 4)
+        self.p.redo()
+        self.assertEqual((len(self.p.s["mics"]), self.p.future), (2, []))
+        self.p.undo()
+        self.p.act("p12")  # a new edit ends the redo line
+        self.p.redo()
+        self.assertEqual(len(self.p.s["mics"]), 12)
+
+    def test_save_writes_to_the_open_file_until_new(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertFalse(self.p.save())
+            path = Path(tmp, "show.cleansum")
+            self.p.saveTo(QUrl.fromLocalFile(str(path)))
+            self.p.act("p2")
+            self.assertTrue(self.p.save())
+            self.assertEqual(len(json.loads(path.read_text(encoding="utf-8"))["mics"]), 2)
+            self.assertEqual(self.p.fileName, "show")
+            self.p.new()
+            self.assertFalse(self.p.save())
+
+    def test_export(self):
+        image = QImage(600, 300, QImage.Format.Format_RGB32)
+        image.fill(0xFF2060A0)
+        with tempfile.TemporaryDirectory() as tmp:
+            for page in ("choir", "wireless"):
+                self.p.setPage(page)
+                self.p.export(image, QUrl.fromLocalFile(str(Path(tmp, page))), ".html")
+                self.p.export(image, QUrl.fromLocalFile(str(Path(tmp, page))), ".pdf")
+                text = Path(tmp, page + ".html").read_text(encoding="utf-8")
+                self.assertIn("data:image/png;base64,", text)
+                self.assertEqual(text.count("<tr><td>"), 12 + 4 if page == "choir" else 23 + 4)
+                self.assertTrue(Path(tmp, page + ".pdf").read_bytes().startswith(b"%PDF"))
+            self.p.export(image, QUrl.fromLocalFile(str(Path(tmp, "no", "x.pdf"))), ".pdf")
+            self.assertIn("Could not export", self.said[-1])
 
     # ---- anything goes ----
     def test_random_use(self):
@@ -230,7 +322,7 @@ class Audit(unittest.TestCase):
             elif what == 4:
                 p.drag(rnd.uniform(-50, W + 50), rnd.uniform(-50, W))
             elif what == 5:
-                rnd.choice((p.drop, p.undo, p.commit))()
+                rnd.choice((p.drop, p.undo, p.redo, p.commit, p.new) if step % 9 == 0 else (p.drop, p.undo, p.redo, p.commit))()
             elif what == 6:
                 p.put(rnd.choice(("count.mics", "count.perfs")), rnd.randint(1, 16))
             else:

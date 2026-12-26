@@ -45,7 +45,7 @@ ColumnLayout {
     RowLayout {
         Layout.fillWidth: true
         spacing: 12
-        Note { text: qsTr("Drag any mic or singer to where they really stand."); Layout.fillWidth: true }
+        Note { text: qsTr("Drag any mic or singer to where they really stand. Click an empty spot to clear the selection."); Layout.fillWidth: true }
         Btn { visible: Planner.r.moved === true; text: qsTr("Line singers up again"); onClicked: Planner.act("lineup") }
     }
     Note { text: Planner.r.note ?? ""; Layout.fillWidth: true }

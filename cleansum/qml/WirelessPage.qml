@@ -68,6 +68,7 @@ ColumnLayout {
         }
         WedgePanel {
             Layout.preferredWidth: root.wide ? 310 : root.width
+            Layout.minimumWidth: root.wide ? 310 : 0
             Layout.maximumWidth: root.wide ? 310 : 100000
             Layout.alignment: Qt.AlignTop
             onLibraryRequested: root.libraryRequested()

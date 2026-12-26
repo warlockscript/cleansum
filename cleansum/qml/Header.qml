@@ -5,8 +5,7 @@ import CleanSum
 Rectangle {
     id: root
     signal libraryRequested
-    signal openRequested
-    signal saveRequested
+    signal fileRequested(string what)
     signal aboutRequested
     implicitHeight: bar.implicitHeight + 20
     color: Theme.bg
@@ -21,9 +20,15 @@ Rectangle {
         Btn { text: qsTr("Why it cancels"); chosen: Planner.page === "why"; onClicked: Planner.setPage("why") }
         Item { width: 16; height: 1 }
         Btn { text: qsTr("Microphones"); onClicked: root.libraryRequested() }
-        Btn { text: qsTr("Open"); onClicked: root.openRequested() }
-        Btn { text: qsTr("Save"); onClicked: root.saveRequested() }
+        Btn { text: qsTr("New"); onClicked: root.fileRequested("new") }
+        Btn {
+            id: file
+            text: qsTr("File") + " \u25be"
+            onClicked: menu.opened ? menu.close() : menu.open()
+            FileMenu { id: menu; y: file.height + 4; closePolicy: FileMenu.CloseOnEscape | FileMenu.CloseOnPressOutsideParent; onChosen: what => root.fileRequested(what) }
+        }
         Btn { text: qsTr("Undo"); enabled: Planner.canUndo; onClicked: Planner.undo() }
+        Btn { text: qsTr("Redo"); enabled: Planner.canRedo; onClicked: Planner.redo() }
         Btn { text: Planner.dark ? qsTr("Light") : qsTr("Dark"); onClicked: Planner.toggleTheme() }
         Btn { text: qsTr("About"); onClicked: root.aboutRequested() }
     }
