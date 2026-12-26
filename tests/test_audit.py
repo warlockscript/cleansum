@@ -96,7 +96,7 @@ class Audit(unittest.TestCase):
     # ---- editing ----
     def test_values_no_slider_can_send(self):
         self.p.put("count.mics", math.inf)
-        self.assertEqual(len(self.p.s["mics"]), 64)
+        self.assertEqual(len(self.p.s["mics"]), 256)
         self.p.act("p4")
         self.p.put("mic.z", 9)
         self.assertEqual(self.p.mic()["z"], 4)

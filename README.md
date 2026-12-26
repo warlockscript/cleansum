@@ -61,8 +61,8 @@ Packages work on systems whose glibc is as new as the build machine's. Built on 
 24.04, Debian 13, Fedora 40, or newer. Build on an older system to support older ones.
 
 ```
-sudo apt install ./installer-output/cleansum_0.1.3_amd64.deb
-sudo dnf install ./installer-output/cleansum-0.1.3-1.x86_64.rpm
+sudo apt install ./installer-output/cleansum_0.1.4_amd64.deb
+sudo dnf install ./installer-output/cleansum-0.1.4-1.x86_64.rpm
 ```
 
 ### macOS

@@ -77,6 +77,9 @@ def _choice(src, key, allowed, fallback):
     return v if v in allowed else fallback
 
 
+MOST = 256  # mics on either page; a big live show opens about 60
+
+
 def _items(value, most):
     if not isinstance(value, list) or not all(isinstance(v, dict) for v in value):
         raise ValueError("a list of mics or wedges is damaged")
@@ -115,7 +118,7 @@ def clean(d):
     s["w"]["automix"] = d.get("w", {}).get("automix") is True
     s["y"]["flip"] = d.get("y", {}).get("flip") is True
     s["mics"] = []
-    for m in _items(d["mics"], 64):
+    for m in _items(d["mics"], MOST):
         o = N.mic(model=_choice(m, "model", BY_ID, ""), type=_choice(m, "type", N.TYPES, "choir"),
                   pattern=_choice(m, "pattern", N.PATTERNS, "cardioid"), pol=-1 if m.get("pol") == -1 else 1, on=m.get("on") is not False)
         _numbers("mic", m, o)
@@ -123,7 +126,7 @@ def clean(d):
         o["z"] = min(o["z"], N.highest(o))
         s["mics"].append(o)
     s["perfs"] = []
-    for p in _items(d["perfs"], 64):
+    for p in _items(d["perfs"], MOST):
         t = _choice(p, "type", PERF_TYPES, "wireless")
         o = perf(type=t, model=_choice(p, "model", BY_ID, ""), pattern=_choice(p, "pattern", PERF_PATTERNS, "cardioid"),
                  pose=_choice(p, "pose", N.TYPES[t]["poses"], N.TYPES[t]["poses"][0]), on=p.get("on") is not False)

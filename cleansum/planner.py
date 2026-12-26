@@ -19,6 +19,7 @@ LIGHT = {"bg": "#ffffff", "ink": "#1f1126", "mute": "#665a6d", "line": "#e3dce6"
 DARK = {"bg": "#170c1c", "ink": "#f3ebf6", "mute": "#b3a4ba", "line": "#3b2a43", "soft": "#231429", "hot": "#ff6f60", "plum": "#c9a2e0",
         "stage": "#24102c", "panel": "#2e1738", "grid": "#46304f", "wave": "#7fc0ff", "hotfill": "#ff5a4a", "onhot": "#1f0a08", "coloured": "#ffb3a9"}
 PAGES = ("choir", "wireless", "why")
+SWEEP = (1, 2, 3, 4, 6, 8, 12, 16, 24, 32, 64, 128, 256)  # numbers of mics the choir page compares
 
 
 def names(pairs):
@@ -116,6 +117,7 @@ class Planner(QObject):
         self.folder, self.field, self.heat = Path(folder) if folder else None, Field(), None
         self._dark, self._playing, self._page, self._rev, self._job = False, True, "choir", 0, 0
         self.s, self.past, self.singers, self.calc, self._r, self._v = state.default(), [], [], {}, {}, {}
+        self._sweep = {}  # evenly spread layouts already worked out, by number of mics
         self._sweep_key, self._drag, self._find, self._kind = None, None, "", ""
         self._live, self._held_top, self._grab = False, None, 0.0
         self.future, self._file = [], None  # for redo, and the file Save writes to
@@ -219,8 +221,11 @@ class Planner(QObject):
         key = json.dumps([c, room])
         if key != self._sweep_key and not (self._drag and "sweep" in self.calc):  # caught up when a dragged singer is let go
             self._sweep_key = key
-            self.calc["sweep"] = [N.assess(N.spread(c, n), self.singers, room) for n in range(1, 13)]
+            self._sweep = {n: N.assess(N.spread(c, n), self.singers, room) for n in SWEEP}
         res = self.calc["res"] = N.assess(s["mics"], self.singers, room)
+        if res["open"] and res["open"] not in self._sweep and not self._live:  # the plan's own number gets a bar, once a drag ends
+            self._sweep[res["open"]] = N.assess(N.spread(c, res["open"]), self.singers, room)
+        self.calc["sweep"] = {n: self._sweep[n] for n in sorted({*SWEEP, res["open"]}) if n in self._sweep}
         on = [q for q in s["mics"] if q["on"]]
         r.update(advice.choir(s, self.singers, res, N.assess(N.each(c), self.singers, room)))
         r["gains"], r["voice"], r["total"] = advice.gains(s["mics"]), advice.voice(s, self.singers, res), len(self.singers)
@@ -334,7 +339,7 @@ class Planner(QObject):
 
             self.pool.submit(run)
             return
-        self._show(choir_map(job, size[0]))
+        self._show(choir_map(job, round(size[0] * min(1, (64 / len(on)) ** 0.5)) if self._live else size[0]))  # coarser in a drag with many mics
         if not self._live:
             self.fine.start()
 
@@ -359,7 +364,7 @@ class Planner(QObject):
         kind, key = path.split(".")
         s = self.s
         if kind == "count":
-            self._count(key, round(clamp(float(value), 1, 64)))
+            self._count(key, round(clamp(float(value), 1, state.MOST)))
             self._finish(live)
             return
         o = {"mic": self.mic(), "perf": self.performer()}.get(kind, s.get(kind))
@@ -437,7 +442,7 @@ class Planner(QObject):
             return
         pick = was["perfs"][int(was["ws"][1:])] if was["perfs"] and was["ws"][:1] == "p" else state.perf()
         wide, deep = s["warea"]["w"], s["warea"]["d"]
-        for gap in (1.0, 0.5):  # free places, front rows first, tighter only when the stage is full
+        for gap in (1.0, 0.5, 0.25):  # free places, front rows first, tighter only when the stage is full
             for y in np.arange(1.5, deep - 1, 1.5 * gap):
                 for x in sorted(np.arange(-wide / 2 + 0.5, wide / 2, gap), key=abs):
                     if len(items) < n and all(math.hypot(q["x"] - x, q["y"] - y) > 0.9 * gap for q in items):
@@ -538,7 +543,7 @@ class Planner(QObject):
             for q in s["mics"]:
                 if q["type"] in library.CHOIR or q["type"] == "wired":
                     N.mount(q, name, c)
-        elif name == "add" and len(s["mics"]) < 64:
+        elif name == "add" and len(s["mics"]) < state.MOST:
             half, step = s["area"]["w"] / 2, 1 if s["mics"] else 0
             new = dict(m or (s["mics"] or [N.mic(z=2.2)])[-1])
             new.update(x=r2(clamp(new["x"] + step, -half, half)), on=True)
@@ -568,7 +573,7 @@ class Planner(QObject):
             self._perfs(state.crowd("mouth", True))
         elif name == "w1":
             self._perfs([state.perf(x=-1.0, type="wired")])
-        elif name == "wadd" and len(s["perfs"]) < 64:
+        elif name == "wadd" and len(s["perfs"]) < state.MOST:
             s["perfs"].append(state.perf(y=2.2))
             s["ws"] = f"p{len(s['perfs']) - 1}"
         elif name == "wedge":
