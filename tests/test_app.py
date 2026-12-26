@@ -255,18 +255,35 @@ class App(unittest.TestCase):
         self.p.undo()
         self.assertEqual(len(s()["mics"]), 12)
         self.p.put("count.mics", 900)
-        self.assertEqual(len(s()["mics"]), 64)
+        self.assertEqual(len(s()["mics"]), 256)
         self.p.put("count.mics", 0)
         self.assertEqual(len(s()["mics"]), 1)
         self.p.act("del")
         self.p.put("count.mics", 3)
         self.assertEqual(len(s()["mics"]), 3)
 
+    def test_comparison_covers_every_number_of_mics(self):
+        for n in (1, 7, 12, 16, 32, 60, 256):  # 7 and 60 have no bar of their own until they are chosen
+            self.p.put("count.mics", n)
+            QTest.qWait(30)
+            sweep = self.p.calc["sweep"]
+            self.assertEqual(list(sweep), sorted({*P.SWEEP, n}))
+            self.assertEqual([r["open"] for r in sweep.values()], list(sweep))
+            self.assertEqual(self.p.calc["res"]["open"], n)
+        self.assertAlmostEqual(sweep[32]["nom"] - sweep[16]["nom"], 3.01, 2)  # twice the mics, 3 dB
+        self.p.act("del")  # one fewer
+        QTest.qWait(30)
+        self.assertEqual(list(self.p.calc["sweep"]), sorted({*P.SWEEP, 255}))
+        for m in self.p.s["mics"]:
+            m["on"] = False
+        self.p.refresh()
+        self.assertEqual(list(self.p.calc["sweep"]), list(P.SWEEP))  # nothing open, nothing highlighted
+
     def test_number_of_wireless_mics(self):
         self.p.setPage("wireless")
         self.p.act("w4")
         first = [dict(q) for q in self.p.s["perfs"][:4]]
-        for n in (30, 64, 4):
+        for n in (30, 60, 256, 4):
             self.p.put("count.perfs", n)
             ps = self.p.s["perfs"]
             self.assertEqual(len(ps), n)

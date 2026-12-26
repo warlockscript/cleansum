@@ -22,8 +22,8 @@ ColumnLayout {
         Layout.fillWidth: true
         columns: root.wide ? 2 : 1
         columnSpacing: 24
-        Field { Layout.fillWidth: true; Layout.maximumWidth: root.wide ? 310 : 100000; label: qsTr("Number of mics"); path: "count.perfs"; from: 1; to: 40; step: 1 }
-        Note { Layout.fillWidth: true; text: qsTr("New mics copy the selected one and fill free places on the stage. Type a number for more than 40, up to 64.") }
+        Field { Layout.fillWidth: true; Layout.maximumWidth: root.wide ? 310 : 100000; label: qsTr("Number of mics"); path: "count.perfs"; from: 1; to: 256; step: 1 }
+        Note { Layout.fillWidth: true; text: qsTr("New mics copy the selected one and fill free places on the stage.") }
     }
     GridLayout {
         Layout.fillWidth: true

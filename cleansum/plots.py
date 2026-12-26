@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 from PySide6.QtCore import Property, QPointF, QRectF, Qt, Signal
-from PySide6.QtGui import QColor, QFont, QImage, QPainter, QPainterPath, QPen, QPolygonF
+from PySide6.QtGui import QColor, QFont, QFontMetricsF, QImage, QPainter, QPainterPath, QPen, QPolygonF
 from PySide6.QtQuick import QQuickPaintedItem
 
 from . import engine as N
@@ -148,14 +148,14 @@ class Plot(QQuickPaintedItem):
 
     def bars(self, p, which):
         data = self.planner.calc["sweep"]
-        vals = [d[("bad", "spread", "nom")[which]] for d in data]
+        counts, vals = list(data), [d[("bad", "spread", "nom")[which]] for d in data.values()]
         fmt = str if which == 0 else f1
         now, n, h = self.planner.calc["res"]["open"], len(vals), self.height()
         base = len(N.parts(self.planner.s["c"]))
         w, top = self.width() / n, max(*vals, 0.1)
         for i, v in enumerate(vals):
-            hot = i + 1 == now
-            strong = hot or i + 1 == base
+            hot = counts[i] == now
+            strong = hot or counts[i] == base
             y = min(24 + (h - 46) * (1 - v / top), h - 23)
             path = QPainterPath()
             path.addRoundedRect(QRectF(i * w + 1, y, w - 3, h - 18 - y), 4, 4)
@@ -163,10 +163,17 @@ class Plot(QQuickPaintedItem):
             p.setClipRect(QRectF(0, 0, self.width(), h - 22))
             p.fillPath(path, self.c("hotfill" if hot else "plum", 1 if strong else 0.45))
             p.restore()
-            self.text(p, i * w + w / 2, h - 9, str(i + 1), "ink" if hot else "mute", bold=hot, align="mid")
             if strong:
                 self.text(p, i * w + w / 2, y - 10, fmt(v), "ink", align="mid")
-        self._spots = lambda x: ((i := max(0, min(n - 1, int(x / w)))) * w + w / 2, f"{plural(i + 1, 'mic')}: {fmt(vals[i])}")
+        shown = []  # where bars are narrow, a label gives way to the plan's own, then to the one on its right
+        for i in sorted(range(n), key=lambda i: (counts[i] != now, -i)):
+            hot, s = counts[i] == now, str(counts[i])
+            half = QFontMetricsF(font(13, hot)).horizontalAdvance(s) / 2
+            x = min(i * w + w / 2, self.width() - half)
+            if all(abs(x - q) >= half + r + 3 for q, r in shown):
+                shown.append((x, half))
+                self.text(p, x, h - 9, s, "ink" if hot else "mute", bold=hot, align="mid")
+        self._spots = lambda x: ((i := max(0, min(n - 1, int(x / w)))) * w + w / 2, f"{plural(counts[i], 'mic')}: {fmt(vals[i])}")
 
     def draw_resp(self, p):
         c = self.planner.calc

@@ -90,12 +90,15 @@ def choir_checks(s, singers, res, cost):
                          + (f"Going back to one per {each} returns {f1(cost)} dB." if cost > 0 else "Turning them down hides that cost, but the overlap stays."),
                          "each", f"Use one per {each}"))
     close = []
-    for p in pts:
-        gap, q = min(((math.dist(N.pos(p["m"]), N.pos(q["m"])), q["i"]) for q in pts if q is not p), default=(None, 0))
-        if q:
-            need = 3 * max(p["d"], next(o["d"] for o in pts if o["i"] == q))
+    if n > 1:
+        at = np.array([N.pos(p["m"]) for p in pts], float)
+        gaps = np.sqrt(((at[:, None] - at) ** 2).sum(-1)).round(9)  # rounded, so equal gaps stay equal
+        np.fill_diagonal(gaps, np.inf)
+        for p, row in zip(pts, gaps):
+            q = pts[int(row.argmin())]
+            gap, need = float(row.min()), 3 * max(p["d"], q["d"])
             if gap < need:
-                close.append((gap / need, gap, need, p["i"], q))
+                close.append((gap / need, gap, need, p["i"], q["i"]))
     if close:
         _, gap, need, i, j = min(close)
         wide = "" if n > base else " Stand farther apart, or bring each mic closer to its singer." if each == "singer" else " A wide choir rarely meets 3:1 in full. Moving the mics closer helps, but the back row gets quieter."
